@@ -1,0 +1,442 @@
+
+/* ==========================================
+   MULTI-PAGE VIDEOS SECTION
+========================================== */
+
+.videos {
+  background: #110f0b;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 110px 0 85px;
+  color: var(--ink);
+  position: relative;
+  overflow: hidden;
+}
+
+.videos::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  background: none;
+  animation: videosBgShift 20s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes videosBgShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.videos-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* HEADING */
+
+.videos-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.videos-line {
+  width: 35px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.videos-title {
+  font-size: 48px;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.videos-title span {
+  color: var(--accent);
+}
+
+.videos-description {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink-muted);
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   MULTI-PAGE VIDEO GRID
+========================================== */
+
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 45px auto 0;
+}
+
+/* VIDEO CARD */
+
+.video-box {
+  min-width: 0;
+  background: #17150f;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px;
+  text-align: left;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.video-box:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+/* VIDEO PREVIEW */
+
+.video-card-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #050402;
+  cursor: pointer;
+}
+
+.video-card-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* PLAY BUTTON */
+
+.video-card-preview .video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #0a0907;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.video-card-preview .video-play:hover {
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+/* VIDEO INFORMATION */
+
+.video-box-info {
+  padding: 15px 8px 8px;
+}
+
+.video-box-info .video-number {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.video-box-info h3 {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.video-box-info p:not(.video-number) {
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ==========================================
+   VIDEO POPUP
+========================================== */
+
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px;
+  background: rgba(5, 6, 5, 0.94);
+}
+
+.video-modal video {
+  width: 90%;
+  max-width: 850px;
+  max-height: 70vh;
+  background: #050402;
+}
+
+.video-modal h3 {
+  color: var(--ink);
+  margin-top: 18px;
+  font-size: 20px;
+}
+
+.video-close {
+  position: absolute;
+  top: 25px;
+  right: 35px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.video-close:hover {
+  color: var(--accent);
+}
+
+/* ==========================================
+   MULTI-PAGE RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+  .videos-grid {
+    gap: 15px;
+  }
+
+  .videos-title {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 700px) {
+  .videos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .videos {
+    padding: 100px 0 65px;
+  }
+
+  .videos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .videos-title {
+    font-size: 34px;
+  }
+
+  .video-modal video {
+    width: 100%;
+  }
+}
+
+
+/* ==========================================
+   SINGLE-PAGE HOMEPAGE VIDEO SECTION
+========================================== */
+
+.videos-section {
+  padding: 56px 0;
+  background: #110f0b;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.videos-section .videos-container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* HEADING */
+
+.videos-section .videos-heading {
+  max-width: 750px;
+  text-align: center;
+  margin: 0 auto 55px;
+}
+
+.videos-section .videos-label {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.videos-section .videos-title {
+  font-size: 46px;
+  line-height: 1.2;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.videos-section .videos-description {
+  max-width: 650px;
+  margin: 0 auto;
+  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* VIDEO LIST */
+
+.videos-section .videos-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* VIDEO CARD */
+
+.videos-section .video-card {
+  display: block;
+  background: #17150f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  transition: 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.videos-section .video-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+}
+
+/* VIDEO IMAGE */
+
+.videos-section .video-image {
+  position: relative;
+  height: 220px;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.videos-section .video-image img,
+.videos-section .video-image video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s ease;
+}
+
+.videos-section .video-card:hover .video-image img,
+.videos-section .video-card:hover .video-image video {
+  transform: scale(1.05);
+}
+
+/* PLAY BUTTON */
+
+.videos-section .video-play {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #0a0907;
+  font-size: 23px;
+  transition: 0.3s ease;
+  border: none;
+}
+
+.videos-section .video-card:hover .video-play {
+  transform: scale(1.12);
+}
+
+/* VIDEO DETAILS */
+
+.videos-section .video-info {
+  padding: 22px;
+}
+
+.videos-section .video-number {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.videos-section .video-info h3 {
+  color: var(--ink);
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.videos-section .video-info p {
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 0;
+}
+
+/* HOMEPAGE RESPONSIVE */
+
+@media (max-width: 950px) {
+  .videos-section .videos-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .videos-section {
+    padding: 70px 0;
+  }
+
+  .videos-section .videos-title {
+    font-size: 33px;
+  }
+
+  .videos-section .videos-list {
+    grid-template-columns: 1fr;
+  }
+
+  .videos-section .video-image {
+    height: 210px;
+  }
+}
+
+/* HOMEPAGE VIDEO LINK FIX */
+
+.videos-section a.video-card {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}

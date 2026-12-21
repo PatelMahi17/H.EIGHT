@@ -1,13 +1,139 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ==========================================
+   BACKGROUND ANIMATION FOUNDATION
+========================================== */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes subtle-move {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(2px, 2px) scale(1.02); }
+}
+
+:root {
+  --bg-animation-speed: 20s;
+  --bg-animation-direction: ease;
+}
+
+/* Subtle gradient background animation for pages */
+.body-bg-animate {
+  animation: gradientShift var(--bg-animation-speed) var(--bg-animation-direction) infinite;
+}
+
+/* Subtle floating effect for card sections */
+.float-subtle {
+  animation: subtle-move 15s ease-in-out infinite;
+}
+
+/* Reduced motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  .body-bg-animate, .float-subtle {
+    animation: none;
+  }
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+/* ==========================================
+   AMBIENT FIREFLIES BACKGROUND (GLOBAL)
+   ========================================== */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+
+.ambient-bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.22;
+}
+
+.ambient-bg-glow-green {
+  width: 320px;
+  height: 320px;
+  left: 8%;
+  top: 18%;
+  background: none;
+}
+
+.ambient-bg-glow-orange {
+  width: 280px;
+  height: 280px;
+  right: 10%;
+  bottom: 14%;
+  background: none;
+}
+
+.ambient-fireflies {
+  position: absolute;
+  inset: 0;
+}
+
+.ambient-firefly {
+  position: absolute;
+  border-radius: 50%;
+  opacity: var(--p-opacity, 0.6);
+  transform: translate3d(0, 0, 0);
+  animation-name: ambientFloat, ambientPulse;
+  animation-timing-function: ease-in-out, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  will-change: transform, opacity;
+}
+
+/* Neutral ambience; amber/orange fireflies below are intentionally kept */
+.ambient-firefly-green {
+  background: none;
+  box-shadow:
+    0 0 8px rgba(0, 0, 0, 0.35),
+    0 0 18px rgba(0, 0, 0, 0.24),
+    0 0 32px rgba(0, 0, 0, 0.14);
+}
+
+.ambient-firefly-orange {
+  background: none;
+  box-shadow:
+    0 0 8px rgba(255, 138, 42, 0.95),
+    0 0 18px rgba(255, 138, 42, 0.75),
+    0 0 32px rgba(255, 138, 42, 0.42);
+}
+
+@keyframes ambientFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+  25% {
+    transform: translate3d(calc(var(--drift-x) * 0.4), calc(var(--drift-y) * 0.25), 0) scale(1);
+  }
+  50% {
+    transform: translate3d(var(--drift-x), calc(var(--drift-y) * 0.6), 0) scale(1.15);
+  }
+  75% {
+    transform: translate3d(calc(var(--drift-x) * 0.2), var(--drift-y), 0) scale(0.95);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+}
+
+@keyframes ambientPulse {
+  0%, 100% { opacity: calc(var(--p-opacity, 0.6) * 0.35); filter: blur(0.5px); }
+  30% { opacity: var(--p-opacity, 0.8); filter: blur(0px); }
+  60% { opacity: calc(var(--p-opacity, 0.6) * 0.55); filter: blur(1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-firefly {
+    animation: none !important;
+    opacity: 0.25;
+  }
 }
