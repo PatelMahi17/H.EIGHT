@@ -1,5 +1,4 @@
-﻿
-import '../styles/Embers.css'
+﻿import '../styles/Embers.css'
 
 function Embers() {
   return (

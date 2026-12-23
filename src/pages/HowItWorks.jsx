@@ -1,19 +1,21 @@
 import { useEffect, useState } from 'react'
 import '../styles/HowItWorks.css'
 import '../styles/Videos.css'
-import hero_bg from '../assets/hero_bg.png'
+import hero_bg from '../assets/howitwork_bg.png'
 import CL from '../assets/CL.mp4'
+import cleanerVideo from '../assets/cleaner.mp4'
+import lubeVideo from '../assets/lube.mp4'
 
 const STEPS = [
   {
     number: '01',
     title: 'Inspect the Chain',
-    text: 'Check for dirt, buildup, and dry patches before you start. A quick inspection helps you clean and lube more effectively.',
+    text: 'Check for dirt, buildup and dry patches before you start. A quick inspection helps you clean and lube more effectively.',
   },
   {
     number: '02',
     title: 'Apply Chain Cleaner',
-    text: 'Spray H. eight Advanced Chain Cleaner evenly across the chain to break down grime, grease, and old lube residue.',
+    text: 'Spray H. eight Advanced Chain Cleaner evenly across the chain to break down grime, grease and old lube residue.',
   },
   {
     number: '03',
@@ -33,14 +35,14 @@ const VIDEOS = [
     title: 'Chain Cleaning',
     number: '01 / CLEANING',
     description: 'Watch the motorcycle chain cleaning process.',
-    src: CL,
+    src: cleanerVideo,
   },
   {
     id: 2,
     title: 'Chain Lubrication',
     number: '02 / LUBRICATION',
     description: 'See how to apply motorcycle chain lubricant.',
-    src: CL,
+    src: lubeVideo,
   },
   {
     id: 3,

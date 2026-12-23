@@ -5,6 +5,7 @@ import '../styles/Header.css'
 
 function Header() {
   const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
     onScroll() 
@@ -21,16 +22,37 @@ function Header() {
           <img src={h8} alt="H. eight logo" className="logo-img" />
           <span className="logo-text"> </span>  </Link>
 
-        <ul className="nav-links">
+        <button
+          className={`menu-toggle${menuOpen ? ' open' : ''}`}
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+
+        <ul
+          className={`nav-links${menuOpen ? ' open' : ''}`}
+          onClick={() => setMenuOpen(false)}
+        >
           <li><NavLink to="/" end>Home</NavLink></li>
           <li><NavLink to="/products">Products</NavLink></li>
           <li><NavLink to="/how-it-works">How It Works</NavLink></li>
           <li><NavLink to="/about">About</NavLink></li>
-          <li><NavLink to="/reviews">Reviews</NavLink></li>
           <li><NavLink to="/contact">Contact</NavLink></li>
         </ul>
 
-        <Link className="whatsapp" to="/contact"> WhatsApp Inquiry</Link>
+        <a
+          className="whatsapp"
+          href={`https://wa.me/919106233544?text=${encodeURIComponent('Hello, I would like to know more about H. eight products.')}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          WhatsApp Inquiry
+        </a>
       </div>
     </nav>
   )

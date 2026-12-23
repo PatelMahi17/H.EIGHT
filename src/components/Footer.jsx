@@ -21,7 +21,7 @@ function Footer() {
           </div>
 
           <div className="footer-col">
-            <h4 className="footer-heading">Navigation</h4>
+            <h4 className="footer-heading">Explore</h4>
             <div>
     
             <div className="footer-links">
@@ -29,9 +29,8 @@ function Footer() {
               <li><Link to="/">Home</Link></li>
               <li><Link to="/about">About</Link></li>
               <li><Link to="/products">Products</Link></li>
-              <li><Link to="/how-it-works">How It Works</Link></li>
-              <li><Link to="/reviews">Reviews</Link></li>
               <li><Link to="/contact">Contact</Link></li>
+              <li><Link to="/how-it-works">How It Works</Link></li>
             </ul>
             </div>
             </div>
@@ -40,17 +39,30 @@ function Footer() {
           <div className="footer-col">
             <h4 className="footer-heading">Products</h4>
             <ul className="footer-links">
-              <li><Link to="/products">Advanced Motorcycle Chain Cleaner (200 ml)</Link></li>
-              <li><Link to="/products">100% Synthetic Motorcycle Chain Lube (200 ml)</Link></li>
+              <li>
+                <Link to="/products" className="footer-product-link footer-product-cleaner">
+                  <span className="footer-product-dot" aria-hidden="true" />
+                  Advanced Motorcycle Chain Cleaner (200 ml)
+                </Link>
+              </li>
+              <li>
+                <Link to="/products" className="footer-product-link footer-product-lube">
+                  <span className="footer-product-dot" aria-hidden="true" />
+                  100% Synthetic Motorcycle Chain Lube (200 ml)
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div className="footer-col">
             <h4 className="footer-heading">Connect</h4>
             <ul className="footer-links">
-              <li><Link to="/contact">WhatsApp Inquiry</Link></li>
-              <li><Link to="/contact">Email</Link></li>
-              <li><Link to="/contact">Social Media</Link></li>
+              <li>
+                <a href={`https://wa.me/919106233544?text=${encodeURIComponent('Hello, I would like to know more about H. eight products.')}`} target="_blank" rel="noreferrer">
+                  WhatsApp Inquiry
+                </a>
+              </li>
+              <li><a href="/contact#social-channels">Social Media</a></li>
             </ul>
           </div>
         </div>

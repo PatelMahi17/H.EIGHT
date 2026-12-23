@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import '../styles/About.css'
+import hero_bg from '../assets/about_bg.png'
 
 const PILLARS = [
   {
@@ -86,6 +87,8 @@ function About() {
     <section className="about-page">
       {/* HERO */}
       <div className="about-page-hero">
+        <img src={hero_bg} alt="" className="about-hero-bg" aria-hidden="true" />
+        <div className="about-hero-overlay" aria-hidden="true" />
 
         <div className="about-page-container about-hero-inner">
           <div className="about-hero-copy about-reveal">
@@ -107,10 +110,6 @@ function About() {
           </div>
         </div>
 
-        <div className="about-hero-scroll" aria-hidden="true">
-          <span className="about-hero-scroll-line" />
-          <span className="about-hero-scroll-text">SCROLL</span>
-        </div>
       </div>
 
       {/* FOUNDATION */}
@@ -133,7 +132,7 @@ function About() {
             <p className="about-foundation-lead">
               We noticed that many auto care products focused only on
               superficial appearances, while riders wanted something that
-              delivered real performance, long-lasting protection, and
+              delivered real performance, long-lasting protection and
               genuine trust.
             </p>
 
@@ -154,7 +153,7 @@ function About() {
               <h3>H. EIGHT VISION</h3>
 
               <p className="about-vision-quote">
-                "Every great journey begins with a single step, and this is
+                "Every great journey begins with a single step and this is
                 ours. H. eight was founded with a simple yet powerful
                 vision—to provide every bike enthusiast with premium auto
                 care products that deliver exceptional quality, protection,
@@ -166,8 +165,8 @@ function About() {
               <p>
                 Our dream is to reach every bike lover across India and become
                 a part of their riding journey. We are committed to continuous
-                innovation, uncompromising quality, and building lasting trust
-                with our customers. This is just the beginning, and our vision
+                innovation, uncompromising quality and building lasting trust
+                with our customers. This is just the beginning and our vision
                 is to grow H. eight into one of India&apos;s largest, most trusted,
                 and most loved premium auto care brands.
               </p>
@@ -187,14 +186,14 @@ function About() {
                 that every rider deserves products they can truly trust. We
                 noticed that many auto care products in the market focused
                 only on appearance, while riders wanted something that
-                delivered real performance, long-lasting protection, and
+                delivered real performance, long-lasting protection and
                 premium quality.
               </p>
 
               <p>
                 That vision inspired us to create H. eight—a brand built on
-                quality, trust, and innovation. Every product we offer is
-                carefully selected to help riders protect, maintain, and
+                quality, trust and innovation. Every product we offer is
+                carefully selected to help riders protect, maintain and
                 enhance their vehicles.
               </p>
             </article>

@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import '../styles/Products.css'
-import hero_bg from '../assets/hero_bg.png'
+import hero_bg from '../assets/product_bg.png'
 import cleaner from '../assets/cleaner.png'
 import lube from '../assets/lube.png'
 
@@ -35,7 +35,7 @@ const PRODUCTS = [
     name: '100% Synthetic Chain Lube',
     tagline: 'ADVANCED LUBRICATION.',
     description:
-      'Formulated with fully synthetic base oil, this advanced 200 ml aerosol lubricant provides long-lasting lubrication with tested O-ring and X-ring compatibility, water resistance, low fling-off, and dust resistance.',
+      'Formulated with fully synthetic base oil, this advanced 200 ml aerosol lubricant provides long-lasting lubrication with tested O-ring and X-ring compatibility, water resistance, low fling-off and dust resistance.',
     features: [
       'Fully synthetic base oil formulation',
       'O-ring and X-ring compatible — tested',
@@ -131,7 +131,7 @@ function Products() {
           <div className="products-page-list">
           {PRODUCTS.map((product, index) => (
             <article
-              className={`product-page-card ${product.accent} products-reveal`}
+              className={`product-page-card ${product.accent} products-reveal${index === 1 ? ' reverse' : ''}`}
               key={product.id}
               style={{ transitionDelay: `${index * 90}ms` }}
             >

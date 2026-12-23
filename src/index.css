@@ -28,12 +28,6 @@
 }
 
 /* Reduced motion fallback */
-@media (prefers-reduced-motion: reduce) {
-  .body-bg-animate, .float-subtle {
-    animation: none;
-  }
-}
-
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
@@ -90,7 +84,7 @@ code {
   will-change: transform, opacity;
 }
 
-/* Neutral ambience; amber/orange fireflies below are intentionally kept */
+/* Neutral ambience; soft green fireflies */
 .ambient-firefly-green {
   background: none;
   box-shadow:
@@ -100,11 +94,11 @@ code {
 }
 
 .ambient-firefly-orange {
-  background: none;
+  background: rgba(34, 139, 69, 0.7);
   box-shadow:
-    0 0 8px rgba(255, 138, 42, 0.95),
-    0 0 18px rgba(255, 138, 42, 0.75),
-    0 0 32px rgba(255, 138, 42, 0.42);
+    0 0 8px rgba(34, 139, 69, 0.75),
+    0 0 18px rgba(34, 139, 69, 0.45),
+    0 0 32px rgba(34, 139, 69, 0.25);
 }
 
 @keyframes ambientFloat {
@@ -129,11 +123,4 @@ code {
   0%, 100% { opacity: calc(var(--p-opacity, 0.6) * 0.35); filter: blur(0.5px); }
   30% { opacity: var(--p-opacity, 0.8); filter: blur(0px); }
   60% { opacity: calc(var(--p-opacity, 0.6) * 0.55); filter: blur(1px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ambient-firefly {
-    animation: none !important;
-    opacity: 0.25;
-  }
 }

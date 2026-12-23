@@ -2,7 +2,7 @@
    FOOTER
    ========================================== */
 .site-footer {
-  background: #090806;
+  background: #080D0B;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 72px 48px 0;
   box-sizing: border-box;
@@ -101,7 +101,7 @@
 
 .footer-links a {
   font-size: 12px;
-  color: #b4ab9b;
+  color: #B8C8BC;
   line-height: 1.5;
   transition: var(--transition);
   display: inline-block;
@@ -110,6 +110,32 @@
 .footer-links a:hover {
   color: var(--accent);
   transform: translateX(2px);
+}
+
+.footer-links a.footer-product-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.footer-product-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.footer-product-cleaner .footer-product-dot {
+  background: #FF5A1F;
+  box-shadow: 0 0 8px rgba(255, 90, 31, 0.6);
+}
+
+.footer-product-lube .footer-product-dot {
+  background: #A3FF12;
+  box-shadow: 0 0 8px rgba(163, 255, 18, 0.6);
 }
 
 .footer-bottom {
@@ -126,10 +152,189 @@
 .footer-copy,
 .footer-note {
   font-size: 12px;
-  color: #8a8376;
+  color: #8FA396;
   margin: 0;
 }
 
 .footer-note {
-  color: #8e8571;
+  color: #7FA88A;
+}
+
+
+/* ==========================================
+   FOOTER RESPONSIVENESS
+========================================== */
+
+/* LAPTOP */
+@media (max-width: 1100px) {
+  .footer-top {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 45px 50px;
+  }
+
+  .site-footer {
+    padding: 65px 35px 0;
+  }
+
+  .footer-about {
+    max-width: 420px;
+  }
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+  .site-footer {
+    padding: 55px 28px 0;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 30px;
+    padding-bottom: 35px;
+  }
+
+  .footer-brand-row {
+    gap: 12px;
+  }
+
+  .footer-logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .footer-wordmark {
+    font-size: 26px;
+  }
+
+  .footer-about {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .footer-heading {
+    margin-bottom: 17px;
+  }
+
+  .footer-nav {
+    gap: 12px 18px;
+  }
+
+  .footer-bottom {
+    padding: 22px 0 28px;
+    gap: 12px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+  .site-footer {
+    padding: 45px 22px 0;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-brand-row {
+    margin-bottom: 16px;
+  }
+
+  .footer-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .footer-wordmark {
+    font-size: 24px;
+  }
+
+  .footer-tagline {
+    font-size: 10px;
+  }
+
+  .footer-about {
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 100%;
+  }
+
+  .footer-heading {
+    font-size: 9px;
+    margin-bottom: 15px;
+  }
+
+  .footer-links {
+    gap: 10px;
+  }
+
+  .footer-links a {
+    font-size: 11px;
+  }
+
+  .footer-links a.footer-product-link {
+    font-size: 9px;
+    white-space: normal;
+  }
+
+  .footer-nav {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 0 25px;
+    gap: 10px;
+  }
+
+  .footer-copy,
+  .footer-note {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+  .site-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .footer-top {
+    gap: 30px 14px;
+  }
+
+  .footer-wordmark {
+    font-size: 21px;
+  }
+
+  .footer-about {
+    font-size: 12px;
+  }
+
+  .footer-links a {
+    font-size: 10px;
+  }
+
+  .footer-links a.footer-product-link {
+    font-size: 8px;
+  }
+}
+
+/* PREVENT HORIZONTAL OVERFLOW */
+.site-footer,
+.footer-top,
+.footer-bottom {
+  min-width: 0;
+}
+
+.footer-top > * {
+  min-width: 0;
 }

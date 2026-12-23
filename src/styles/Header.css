@@ -1,7 +1,7 @@
 .header {
   width: 100%;
   padding: 16px 5%;
-  background: #0d0b09;
+  background: #080D0B;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   position: fixed;
   top: 0;
@@ -30,7 +30,7 @@
 }
 
 .header.scrolled {
-  background: #0d0b09;
+  background: #080D0B;
 }
 
 /* HEADER CONTAINER */
@@ -90,7 +90,7 @@
 }
 
 .nav-links a {
-  color: #ddd4c5;
+  color: #D7E3D9;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 1px;
@@ -111,7 +111,7 @@
   gap: 8px;
   padding: 12px 18px;
   background: var(--accent);
-  color: #0a0907;
+  color: #080D0B;
   border: 1px solid var(--accent);
   text-decoration:none;
   font-size: 12px;
@@ -124,4 +124,224 @@
 .whatsapp:hover {
  background: transparent;
   color: var(--accent);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+
+/* ==========================================
+   HEADER RESPONSIVENESS
+========================================== */
+
+/* LAPTOP / SMALL DESKTOP */
+@media (max-width: 1100px) {
+  .header {
+    padding: 14px 3%;
+  }
+
+  .header-container {
+    gap: 15px;
+  }
+
+  .logo-img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .logo-text {
+    font-size: 23px;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+
+  .whatsapp {
+    padding: 10px 13px;
+    font-size: 11px;
+  }
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+  .header {
+    padding: 13px 5%;
+    overflow: visible;
+  }
+
+  .header-container {
+    gap: 12px;
+  }
+
+  .logo-img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .logo-text {
+    font-size: 22px;
+  }
+
+  /* Hide desktop navigation */
+  .nav-links {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 24px;
+  }
+
+  .whatsapp {
+    margin-left: auto;
+    padding: 10px 13px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+  .header {
+    padding: 12px 5%;
+  }
+
+  .header-container {
+    gap: 10px;
+  }
+
+  .logo-img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .logo-text {
+    font-size: 19px;
+    letter-spacing: 1px;
+  }
+
+  .whatsapp {
+    padding: 9px 11px;
+    font-size: 10px;
+    gap: 5px;
+  }
+
+  .menu-toggle {
+    width: 38px;
+    height: 38px;
+    font-size: 21px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+  .header {
+    padding: 11px 4%;
+  }
+
+  .header-container {
+    gap: 7px;
+  }
+
+  .logo-img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .logo-text {
+    font-size: 17px;
+  }
+
+  .whatsapp {
+    padding: 8px;
+    font-size: 9px;
+  }
+
+  .menu-toggle {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 900px) {
+  .header {
+    padding: 12px 5%;
+    overflow: visible;
+  }
+
+  .header-container {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .logo-img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 10px;
+    margin-left: auto;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: #228B45;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle.open span:nth-child(2) { opacity: 0; }
+  .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .whatsapp { display: none; }
+
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 8px 0 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    order: 3;
+  }
+
+  .nav-links.open { display: flex; }
+
+  .nav-links a {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .header { padding: 10px 5%; }
+  .logo-img { width: 34px; height: 34px; }
 }

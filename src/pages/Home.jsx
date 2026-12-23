@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import '../styles/Home.css'
 import '../styles/About.css'
@@ -6,12 +6,12 @@ import '../styles/Products.css'
 import '../styles/HowItWorks.css'
 import '../styles/Videos.css'
 import '../styles/Contact.css'
-import Embers from '../components/Embers'
 import cleaner from '../assets/cleaner.png'
 import lube from '../assets/lube.png'
 import h8 from '../assets/h8.png'
 import cl from '../assets/cl.png'
 import heroBgVideo from '../assets/BG.mp4'
+import Reviews from './Reviews'
 
 const PRODUCTS = [
   {
@@ -30,7 +30,7 @@ const PRODUCTS = [
       'O-ring and X-ring compatible',
     ],
     accent: 'cleaner',
-    color: '#FF5500',
+    color: '#FF5A1F',
   },
   {
     id: 'lube',
@@ -48,7 +48,7 @@ const PRODUCTS = [
       'Anti-rust and corrosion protection',
     ],
     accent: 'lube',
-    color: '#84CC16',
+    color: '#A3FF12',
   },
 ]
 
@@ -123,7 +123,6 @@ const resetProductTilt = () => {
 
   return (
     <>
-     <Embers />
       {/* HERO SECTION */}
       <section className="hero-section" id="home">
         <video
@@ -222,7 +221,7 @@ const resetProductTilt = () => {
               </div>
 
               <div className="hero-product hero-product-lube">
-                <div className="hero-product-glow hero-glow-amber" aria-hidden="true"></div>
+                <div className="hero-product-glow hero-glow-secondary" aria-hidden="true"></div>
                 <img
                   src={lube}
                   alt="H. eight 100% Synthetic Motorcycle Chain Lube 200 ml"
@@ -241,18 +240,6 @@ const resetProductTilt = () => {
       {/* ABOUT SECTION */}
       <section className="about-section" id="about">
         <div className="about-container">
-          <div className="about-image reveal">
-            <div className="about-image-box">
-              
-                <div className="about-products">
-                <img src={cleaner} alt="H. eight Chain Cleaner" />
-                <img src={lube} alt="H. eight Chain Lube" />
-              </div>
-
-              <p className="about-image-text">PURPOSE-BUILT FOR MOTORCYCLES</p>
-            </div>
-          </div>
-
           <div className="about-content reveal">
             <p className="about-label">ABOUT H. EIGHT</p>
 
@@ -295,6 +282,18 @@ const resetProductTilt = () => {
             <Link to="/about" className="home-link">
               Learn more about H. eight <span className="home-arrow">?</span>
             </Link>
+          </div>
+
+          <div className="about-image reveal">
+            <div className="about-image-box">
+              
+                <div className="about-products">
+                <img src={cleaner} alt="H. eight Chain Cleaner" />
+                <img src={lube} alt="H. eight Chain Lube" />
+              </div>
+
+              <p className="about-image-text">PURPOSE-BUILT FOR MOTORCYCLES</p>
+            </div>
           </div>
         </div>
       </section>
@@ -447,7 +446,7 @@ const resetProductTilt = () => {
           </Link>
 
           <a
-            href={`https://wa.me/?text=${encodeURIComponent(
+            href={`https://wa.me/919106233544?text=${encodeURIComponent(
               `Hello, I am interested in H. eight ${activeProduct.name}.`
             )}`}
             target="_blank"
@@ -501,7 +500,7 @@ const resetProductTilt = () => {
 
               <p className="home-section-text">
                 H. eight doesn't do "good enough." Each formula is built to
-                clean deeper, protect longer, and keep your motorcycle chain
+                clean deeper, protect longer and keep your motorcycle chain
                 performing at its peak.
               </p>
 
@@ -522,7 +521,7 @@ const resetProductTilt = () => {
                 <p className="home-why-number">01</p>
                 <h3>Deep Cleaning Performance</h3>
                 <p>
-                  Lifts grime, grease, and old lube buildup for a clean chain
+                  Lifts grime, grease and old lube buildup for a clean chain
                   surface.
                 </p>
               </div>
@@ -567,7 +566,7 @@ const resetProductTilt = () => {
 
             <p className="how-description">
               A simple clean-and-lube ritual that keeps your chain smooth,
-              sharp, and ready for every ride.
+              sharp and ready for every ride.
             </p>
           </div>
 
@@ -575,7 +574,7 @@ const resetProductTilt = () => {
             <div className="how-step reveal">
               <span className="how-step-number">01</span>
               <h3>Inspect the Chain</h3>
-              <p>Check for dirt, buildup, and wear before you begin.</p>
+              <p>Check for dirt, buildup and wear before you begin.</p>
             </div>
 
             <div className="how-step reveal">
@@ -644,7 +643,7 @@ const resetProductTilt = () => {
                   src={cleaner}
                   alt="Chain cleaning demonstration"
                 />
-                <span className="video-play">▷</span>
+                <span className="video-play">▶</span>
               </div>
               <div className="video-info">
                 <p className="video-number">01 / DEMONSTRATION</p>
@@ -659,7 +658,7 @@ const resetProductTilt = () => {
             <Link to="/how-it-works#how-it-works-videos" className="video-card reveal">
               <div className="video-image">
                 <img src={lube} alt="Chain lube application" />
-                <span className="video-play">▷</span>
+                <span className="video-play">▶</span>
               </div>
               <div className="video-info">
                 <p className="video-number">02 / DEMONSTRATION</p>
@@ -674,13 +673,13 @@ const resetProductTilt = () => {
             <Link to="/how-it-works#how-it-works-videos" className="video-card reveal">
               <div className="video-image">
                 <img  src={cl} alt="Complete chain maintenance"/>
-                <span className="video-play">▷</span>
+                <span className="video-play">▶</span>
               </div>
               <div className="video-info">
                 <p className="video-number">03 / DEMONSTRATION</p>
                 <h3>Complete Chain Maintenance</h3>
                 <p>
-                  The full H. eight ritual inspect, clean, dry, and
+                  The full H. eight ritual inspect, clean, dry and
                   lubricate.
                 </p>
               </div>
@@ -694,6 +693,9 @@ const resetProductTilt = () => {
           </div>
         </div>
       </section>
+
+      {/* REVIEWS SECTION */}
+      <Reviews />
 
       {/* CONTACT SECTION */}
       <section className="contact-section" id="contact">
@@ -714,9 +716,14 @@ const resetProductTilt = () => {
 
             <div className="contact-right">
               <div className="contact-buttons">
-                <Link to="/contact" className="contact-button">
+                <a
+                  href={`https://wa.me/919106233544?text=${encodeURIComponent('Hello, I would like to know more about H. eight products.')}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="contact-button"
+                >
                   WhatsApp Inquiry <span className="home-arrow">→</span>
-                </Link>
+                </a>
 
                 <Link to="/contact" className="contact-button-outline">
                   Contact Us <span className="home-arrow">→</span>
@@ -724,7 +731,7 @@ const resetProductTilt = () => {
               </div>
 
               <p className="contact-note">
-                WhatsApp, email, and social links available on the Contact
+                WhatsApp and social links available on the Contact
                 page.
               </p>
             </div>
