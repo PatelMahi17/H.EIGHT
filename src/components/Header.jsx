@@ -47,7 +47,7 @@ function Header() {
 
         <a
           className="whatsapp"
-          href={`https://wa.me/919106233544?text=${encodeURIComponent('Hello, I would like to know more about H. eight products.')}`}
+          href={`https://wa.me/919106233544?text=${encodeURIComponent('Hello, I would like to know more about H. Eight products.')}`}
           target="_blank"
           rel="noreferrer"
         >

@@ -9,8 +9,8 @@ import '../styles/Contact.css'
 import cleaner from '../assets/cleaner.png'
 import lube from '../assets/lube.png'
 import h8 from '../assets/h8.png'
-import cl from '../assets/cl.png'
 import heroBgVideo from '../assets/BG.mp4'
+import realClVideo from '../assets/real_cl.mp4'
 import Reviews from './Reviews'
 
 const PRODUCTS = [
@@ -52,6 +52,15 @@ const PRODUCTS = [
   },
 ]
 
+const VIDEO_STEPS = [
+  'Dirty Chain',
+  'Spray Cleaner',
+  'Wipe Clean',
+  'Let It Dry',
+  'Apply Chain Lube',
+  'Ready to Ride',
+]
+
 function useReveal() {
   useEffect(() => {
     const elements = document.querySelectorAll('.reveal')
@@ -76,6 +85,39 @@ function useReveal() {
 
 export default function Home() {
   useReveal()
+  const videoRef = useRef(null)
+  const userUnmutedRef = useRef(false)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return undefined
+
+    video.muted = true
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            if (!userUnmutedRef.current) {
+              video.muted = true
+            }
+            video.currentTime = 0
+            const playPromise = video.play()
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(() => {})
+            }
+          } else {
+            video.pause()
+          }
+        })
+      },
+      { threshold: 0.35 }
+    )
+
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [])
+
   const [activeIndex, setActiveIndex] = useState(0)
 const [isFlipping, setIsFlipping] = useState(false)
 
@@ -259,16 +301,20 @@ const resetProductTilt = () => {
             </p>
 
             <div className="about-points">
-              <div className="about-point">
-                <div className="about-point-icon">◉</div>
+              <div className="about-point about-point-leaf about-point-leaf-a">
+                <div className="about-point-icon" aria-hidden="true">
+                  <h3>◓</h3>
+                </div>
                 <div>
                   <h3>Motorcycle-Focused</h3>
                   <p>Built exclusively for chain cleaning and lubrication.</p>
                 </div>
               </div>
 
-              <div className="about-point">
-                <div className="about-point-icon">◎</div>
+              <div className="about-point about-point-leaf about-point-leaf-b">
+                <div className="about-point-icon" aria-hidden="true">
+               <h3>◒</h3>
+                </div>
                 <div>
                   <h3>Complete Two-Step Ritual</h3>
                   <p>
@@ -637,53 +683,46 @@ const resetProductTilt = () => {
           </div>
 
           <div className="videos-list">
-            <Link to="/how-it-works#how-it-works-videos" className="video-card reveal">
-              <div className="video-image">
-                <img
-                  src={cleaner}
-                  alt="Chain cleaning demonstration"
-                />
-                <span className="video-play">▶</span>
-              </div>
-              <div className="video-info">
-                <p className="video-number">01 / DEMONSTRATION</p>
-                <h3>Chain Cleaning Demonstration</h3>
-                <p>
-                  See how the Advanced Chain Cleaner lifts grime and prepares
-                  your chain.
-                </p>
-              </div>
-            </Link>
+            <div className="videos-steps reveal">
+              <p className="videos-steps-title">THE H. EIGHT STEPS</p>
+              {VIDEO_STEPS.map((step, index) => (
+                <div className="videos-flow-item" key={step}>
+                  <div
+                    className={`videos-step${
+                      index === 0 || index === VIDEO_STEPS.length - 1
+                        ? ' videos-step-end'
+                        : ''
+                    }`}
+                  >
+                    <span
+                      className="videos-step-bullet"
+                      style={{ '--step-index': index }}
+                      aria-hidden="true"
+                    />
+                    <span>{step}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
 
-            <Link to="/how-it-works#how-it-works-videos" className="video-card reveal">
-              <div className="video-image">
-                <img src={lube} alt="Chain lube application" />
-                <span className="video-play">▶</span>
-              </div>
-              <div className="video-info">
-                <p className="video-number">02 / DEMONSTRATION</p>
-                <h3>Chain Lube Application</h3>
-                <p>
-                  A precise application walkthrough for smooth, lasting
-                  lubrication.
-                </p>
-              </div>
-            </Link>
-
-            <Link to="/how-it-works#how-it-works-videos" className="video-card reveal">
-              <div className="video-image">
-                <img  src={cl} alt="Complete chain maintenance"/>
-                <span className="video-play">▶</span>
-              </div>
-              <div className="video-info">
-                <p className="video-number">03 / DEMONSTRATION</p>
-                <h3>Complete Chain Maintenance</h3>
-                <p>
-                  The full H. eight ritual inspect, clean, dry and
-                  lubricate.
-                </p>
-              </div>
-            </Link>
+            <div className="videos-featured reveal">
+              <video
+                ref={videoRef}
+                className="videos-featured-video"
+                src={realClVideo}
+                controls
+                muted
+                defaultMuted
+                playsInline
+                preload="metadata"
+                onVolumeChange={(event) => {
+                  if (!event.currentTarget.muted) {
+                    userUnmutedRef.current = true
+                  }
+                }}
+                aria-label="H. eight chain-care routine in action"
+              />
+            </div>
           </div>
 
           <div className="home-section-link reveal">
@@ -717,7 +756,7 @@ const resetProductTilt = () => {
             <div className="contact-right">
               <div className="contact-buttons">
                 <a
-                  href={`https://wa.me/919106233544?text=${encodeURIComponent('Hello, I would like to know more about H. eight products.')}`}
+                  href={`https://wa.me/919106233544?text=${encodeURIComponent('Hello, I would like to know more about H. Eight products.')}`}
                   target="_blank"
                   rel="noreferrer"
                   className="contact-button"

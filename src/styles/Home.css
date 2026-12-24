@@ -752,7 +752,12 @@ section {
 ========================================== */
 
 .about-section .about-image-box {
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+  background: rgba(210, 235, 218, 0.05);
+  border: 1px solid rgba(126, 217, 154, 0.55);
+  clip-path: none;
+  border-radius: 0;
+  box-shadow: 0 0 0 1px rgba(126, 217, 154, 0.18), 0 0 14px rgba(126, 217, 154, 0.22);
+  filter: none;
 }
 
 .about-section .about-point {
@@ -761,6 +766,41 @@ section {
 
 .about-section .about-point:hover {
   border-left-color: var(--accent);
+}
+
+/* Leaf variant overrides (home about cards) */
+.about-section .about-point.about-point-leaf {
+  border-left: 1px solid rgba(126, 217, 154, 0.55);
+  box-shadow: 0 0 0 1px rgba(126, 217, 154, 0.18), 0 0 14px rgba(126, 217, 154, 0.22);
+  background: rgba(210, 235, 218, 0.05);
+}
+
+.about-section .about-point.about-point-leaf-a,
+.about-section .about-point.about-point-leaf-b {
+  background: rgba(210, 235, 218, 0.05);
+  border-color: rgba(126, 217, 154, 0.55);
+  border-radius: 32px 6px 32px 6px;
+}
+
+.about-section .about-point.about-point-leaf-b {
+  border-radius: 6px 32px 6px 32px;
+}
+
+.about-section .about-point.about-point-leaf-a:hover,
+.about-section .about-point.about-point-leaf-b:hover {
+  border-color: rgba(150, 235, 175, 0.9);
+  border-left-color: rgba(150, 235, 175, 0.9);
+  background: rgba(210, 235, 218, 0.09);
+  box-shadow: 0 0 0 1px rgba(150, 235, 175, 0.3), 0 0 20px rgba(126, 217, 154, 0.34);
+}
+
+.about-section .about-point.about-point-leaf-b .about-point-icon,
+.about-section .about-point.about-point-leaf-b h3 {
+  color: inherit;
+}
+
+.about-section .about-point.about-point-leaf-b p {
+  color: #B9C8BD;
 }
 
 
@@ -939,10 +979,23 @@ section {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+  background: rgba(210, 235, 218, 0.05);
+  border: 1px solid rgba(126, 217, 154, 0.55);
+  box-shadow: 0 0 0 1px rgba(126, 217, 154, 0.18), 0 0 14px rgba(126, 217, 154, 0.22);
   animation: productDetailsIn 0.18s ease both;
+}
+
+/* 1st product - neon orange, 2nd product - neon green */
+.home-product-showcase.cleaner .home-product-content {
+  background: rgba(255, 122, 0, 0.035);
+  border-color: rgba(255, 122, 0, 0.45);
+  box-shadow: 0 0 0 1px rgba(255, 122, 0, 0.12), 0 0 12px rgba(255, 106, 0, 0.2);
+}
+
+.home-product-showcase.lube .home-product-content {
+  background: rgba(163, 255, 18, 0.035);
+  border-color: rgba(163, 255, 18, 0.45);
+  box-shadow: 0 0 0 1px rgba(163, 255, 18, 0.12), 0 0 12px rgba(163, 255, 18, 0.2);
 }
 
 @keyframes productDetailsIn {
@@ -1385,19 +1438,19 @@ section {
   }
 
   .hero-step-badge-left {
-    left: 0;
-    bottom: 55px;
+    left:0;
+    bottom: 45px;
   }
 
   .hero-step-badge-right {
-    right: 0;
-    top: 35px;
+    right:0;
+    top: 45px;
   }
 
   .hero-ring-badge {
     width: 85px;
     height: 85px;
-    top: -5px;
+    top: -16px;
   }
 
   .hero-ring-badge-inner {
@@ -2072,6 +2125,7 @@ body {
 
   .hero-product-stage { min-height: 420px; }
   .hero-product img { height: 340px; max-width: 240px; }
+  .hero-ring-badge { top: -16px; }
 }
 
 @media (max-width: 560px) {
@@ -2082,7 +2136,7 @@ body {
   .hero-product img { height: 280px; max-width: 190px; }
   .hero-product-cleaner { margin-right: -30px; }
   .hero-product-lube { margin-left: -40px; }
-  .hero-ring-badge { width: 76px; height: 76px; }
+  .hero-ring-badge { width: 76px; height: 76px; top: -16px; }
   .hero-ring-badge-inner { width: 60px; height: 60px; }
   .hero-ring-badge-title { font-size: 12px; }
   .hero-step-badge { min-width: 92px; padding: 8px 10px; }
@@ -2141,5 +2195,64 @@ body {
     min-height: 300px;
     max-height: 560px;
     aspect-ratio: auto;
+  }
+}
+
+
+/* ==========================================
+   HOME HOW IT WORKS - ASYMMETRIC LEAF CARDS
+========================================== */
+
+.how-section .how-steps {
+  gap: 24px;
+}
+
+.how-section .how-steps .how-step {
+  background: rgba(210, 235, 218, 0.05);
+  border: 1px solid rgba(126, 217, 154, 0.55);
+  box-shadow: 0 0 0 1px rgba(126, 217, 154, 0.18), 0 0 14px rgba(126, 217, 154, 0.22);
+  padding: 24px 20px 20px;
+  min-height: 200px;
+}
+
+.how-section .how-steps .how-step:nth-child(odd) {
+  border-radius: 30px 14px 30px 14px;
+}
+
+.how-section .how-steps .how-step:nth-child(even) {
+  border-radius: 14px 30px 14px 30px;
+}
+
+.how-section .how-steps .how-step:hover {
+  transform: translateY(-3px);
+  background: rgba(210, 235, 218, 0.09);
+  border-color: rgba(150, 235, 175, 0.9);
+  border-top-color: rgba(150, 235, 175, 0.9);
+  box-shadow: 0 0 0 1px rgba(150, 235, 175, 0.3), 0 0 20px rgba(126, 217, 154, 0.34);
+}
+
+.how-section .how-steps .how-step-number {
+  display: inline-block;
+  padding-bottom: 8px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid rgba(126, 217, 154, 0.35);
+}
+
+@media (max-width: 768px) {
+  .how-section .how-steps {
+    gap: 18px;
+  }
+
+  .how-section .how-steps .how-step {
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .how-section .how-steps .how-step:nth-child(odd) {
+    border-radius: 22px 12px 22px 12px;
+  }
+
+  .how-section .how-steps .how-step:nth-child(even) {
+    border-radius: 12px 22px 12px 22px;
   }
 }

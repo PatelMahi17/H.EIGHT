@@ -497,15 +497,16 @@
 
 .how-section-heading-row {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 28px;
   max-width: none;
 }
 
 .how-section-lead-side {
-  max-width: 340px;
-  margin-bottom: 6px;
+  max-width: 620px;
+  margin-top: 14px;
+  margin-bottom: 0;
   text-align: left;
 }
 
@@ -1018,6 +1019,7 @@
 
   .how-section-lead-side {
     max-width: 550px;
+    margin-top: 10px;
     margin-bottom: 0;
   }
 
@@ -1516,4 +1518,175 @@
 .how-page .videos-grid,
 .how-section .how-steps {
   min-width: 0;
+}
+
+
+/* ==========================================
+   WHY USE THESE PRODUCTS (BULLET COMPARISON)
+   ========================================== */
+
+.how-why-section {
+  padding: 84px 0 96px;
+  background: #080D0B;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.how-why-section .how-section-heading {
+  margin-bottom: 40px;
+}
+
+.how-why-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.how-why-item {
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: rgba(210, 235, 218, 0.05);
+  border: 1px solid rgba(126, 217, 154, 0.35);
+  box-shadow: 0 0 0 1px rgba(126, 217, 154, 0.1), 0 0 12px rgba(126, 217, 154, 0.12);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.how-why-item:hover {
+  border-color: rgba(150, 235, 175, 0.7);
+  background: rgba(210, 235, 218, 0.08);
+  box-shadow: 0 0 0 1px rgba(150, 235, 175, 0.2), 0 0 18px rgba(126, 217, 154, 0.2);
+}
+
+.how-why-item-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.how-why-bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(126, 217, 154, 0.6);
+  flex-shrink: 0;
+}
+
+.how-why-item h3 {
+  margin: 0;
+  color: #F5F7F2;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.how-why-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.how-why-with,
+.how-why-without {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.75;
+  padding-left: 14px;
+  color: #B8C8BC;
+}
+
+.how-why-with {
+  border-left: 2px solid rgba(126, 217, 154, 0.7);
+}
+
+.how-why-with strong {
+  color: #8ED9A8;
+}
+
+.how-why-without {
+  border-left: 2px solid rgba(255, 140, 90, 0.55);
+}
+
+.how-why-without strong {
+  color: #F2A17A;
+}
+
+@media (max-width: 900px) {
+  .how-why-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .how-why-section {
+    padding: 60px 0 68px;
+  }
+
+  .how-why-section .how-section-heading {
+    margin-bottom: 28px;
+  }
+
+  .how-why-item {
+    padding: 18px;
+  }
+
+  .how-why-item h3 {
+    font-size: 15px;
+  }
+
+  .how-why-with,
+  .how-why-without {
+    font-size: 12px;
+  }
+}
+
+
+/* ==========================================
+   4-STEP CARDS - ASYMMETRIC LEAF
+========================================== */
+
+.how-steps-grid {
+  gap: 24px;
+}
+
+.how-steps-grid .how-step-card-pro {
+  background: rgba(210, 235, 218, 0.05);
+  border: 1px solid rgba(126, 217, 154, 0.55);
+  box-shadow: 0 0 0 1px rgba(126, 217, 154, 0.18), 0 0 14px rgba(126, 217, 154, 0.22);
+}
+
+.how-steps-grid .how-step-card-pro::before {
+  display: none;
+}
+
+.how-steps-grid .how-step-card-pro:nth-child(odd) {
+  border-radius: 30px 14px 30px 14px;
+}
+
+.how-steps-grid .how-step-card-pro:nth-child(even) {
+  border-radius: 14px 30px 14px 30px;
+}
+
+.how-steps-grid .how-step-card-pro:hover {
+  transform: translateY(-3px);
+  background: rgba(210, 235, 218, 0.09);
+  border-color: rgba(150, 235, 175, 0.9);
+  box-shadow: 0 0 0 1px rgba(150, 235, 175, 0.3), 0 0 20px rgba(126, 217, 154, 0.34);
+}
+
+@media (max-width: 768px) {
+  .how-steps-grid {
+    gap: 18px;
+  }
+
+  .how-steps-grid .how-step-card-pro:nth-child(odd) {
+    border-radius: 22px 12px 22px 12px;
+  }
+
+  .how-steps-grid .how-step-card-pro:nth-child(even) {
+    border-radius: 12px 22px 12px 22px;
+  }
 }

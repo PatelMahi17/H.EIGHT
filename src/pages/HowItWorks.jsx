@@ -29,6 +29,39 @@ const STEPS = [
   },
 ]
 
+const WHY_NEEDED = [
+  {
+    title: 'Gets Rid of Dirt',
+    withText: 'The cleaner washes off dirt, mud and old grease.',
+    withoutText: 'Dirt stays on the chain and wears it down as you ride.',
+  },
+  {
+    title: 'Less Rubbing',
+    withText: 'The lube helps the chain move smoothly.',
+    withoutText: 'A dry chain rubs metal on metal, gets hot and feels rough.',
+  },
+  {
+    title: 'Chain Lasts Longer',
+    withText: 'A clean, well-oiled chain lasts longer.',
+    withoutText: 'It can wear out early, so you have to buy a new chain sooner.',
+  },
+  {
+    title: 'Stops Rust',
+    withText: 'The lube helps keep water off the chain.',
+    withoutText: 'Rain can cause rust and stiff links that do not move well.',
+  },
+  {
+    title: 'Quieter, Smoother Ride',
+    withText: 'A clean chain runs quietly and gives smooth power.',
+    withoutText: 'A dirty, dry chain makes noise and makes gear changes feel rough.',
+  },
+  {
+    title: 'Easy to Do at Home',
+    withText: 'Just two bottles. Clean first, then lube. It takes only a few minutes.',
+    withoutText: 'If you skip it, small problems can turn into big repairs.',
+  },
+]
+
 const VIDEOS = [
   {
     id: 1,
@@ -198,10 +231,10 @@ function HowItWorks() {
               <h2 className="how-section-title">
                 SEE THE SHINE <span>IN MOTION.</span>
               </h2>
+              <p className="how-section-lead how-section-lead-side">
+                Watch the H. eight chain-care routine in action.
+              </p>
             </div>
-            <p className="how-section-lead how-section-lead-side">
-              Watch the H. eight chain-care routine in action.
-            </p>
           </div>
 
           <div className="videos-grid">
@@ -237,6 +270,47 @@ function HowItWorks() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="how-why-section" id="why-use-these-products">
+        <div className="how-page-container">
+          <div className="how-section-heading how-reveal">
+            <p className="how-kicker">
+              <span className="how-kicker-line" />
+              WHY YOU NEED THEM
+            </p>
+            <h2 className="how-section-title">
+              WHY USE THESE <span>TWO PRODUCTS?</span>
+            </h2>
+            <p className="how-section-lead">
+              Your chain gets dirty and dry every ride. Here's what these products do,
+              and what can go wrong if you don't use them.
+            </p>
+          </div>
+
+          <ul className="how-why-list">
+            {WHY_NEEDED.map((item, index) => (
+              <li
+                className="how-why-item how-reveal"
+                key={item.title}
+                style={{ transitionDelay: `${index * 60}ms` }}
+              >
+                <div className="how-why-item-head">
+                  <span className="how-why-bullet" aria-hidden="true" />
+                  <h3>{item.title}</h3>
+                </div>
+                <div className="how-why-compare">
+                  <p className="how-why-with">
+                    <strong>If you use them:</strong> {item.withText}
+                  </p>
+                  <p className="how-why-without">
+                    <strong>If you don't:</strong> {item.withoutText}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

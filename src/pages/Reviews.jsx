@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import '../styles/Reviews.css'
 
 const productNames = {
@@ -7,6 +7,8 @@ const productNames = {
   all: '200 ml Duo System'
 }
 
+const MARQUEE_SPEED = 45 // px per second
+
 function validateReview(values) {
   const nextErrors = {}
 
@@ -14,12 +16,6 @@ function validateReview(values) {
   if (!values.rating) nextErrors.rating = 'Please select a star rating.'
 
   return nextErrors
-}
-
-function getCardsPerView(width) {
-  if (width <= 576) return 1
-  if (width <= 1100) return 2
-  return 3
 }
 
 function Reviews() {
@@ -70,10 +66,11 @@ function Reviews() {
   const [toastMessage, setToastMessage] = useState('')
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [cardsPerView, setCardsPerView] = useState(() =>
-    typeof window !== 'undefined' ? getCardsPerView(window.innerWidth) : 3
-  )
+
+  const trackRef = useRef(null)
+  const positionRef = useRef(0)
+  const directionRef = useRef(-1)
+  const lastTimeRef = useRef(0)
 
   const clearToast = useCallback(() => setToastMessage(''), [])
 
@@ -83,27 +80,39 @@ function Reviews() {
     return () => clearTimeout(timer)
   }, [toastMessage, clearToast])
 
+  // Continuous, seamless infinite loop
   useEffect(() => {
-    const onResize = () => setCardsPerView(getCardsPerView(window.innerWidth))
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
-  }, [])
+    const track = trackRef.current
+    if (!track || isFormOpen || isPaused || reviews.length < 2) return undefined
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined
+    }
 
-  const maxIndex = Math.max(0, reviews.length - cardsPerView)
+    let frame
+    const animate = (time) => {
+      if (!lastTimeRef.current) lastTimeRef.current = time
+      const delta = Math.min((time - lastTimeRef.current) / 1000, 0.1)
+      lastTimeRef.current = time
 
-  useEffect(() => {
-    setCurrentIndex((prev) => Math.min(prev, maxIndex))
-  }, [maxIndex])
+      const first = track.children[0]
+      const cloneStart = track.children[reviews.length]
+      const setWidth = first && cloneStart ? cloneStart.offsetLeft - first.offsetLeft : 0
 
-  useEffect(() => {
-    if (isFormOpen || isPaused || maxIndex <= 0) return undefined
-    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduceMotion) return undefined
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1))
-    }, 3500)
-    return () => clearInterval(timer)
-  }, [isFormOpen, isPaused, maxIndex])
+      if (setWidth > 0) {
+        positionRef.current =
+          (positionRef.current + directionRef.current * MARQUEE_SPEED * delta + setWidth) % setWidth
+        track.style.transform = `translate3d(${-positionRef.current}px, 0, 0)`
+      }
+
+      frame = requestAnimationFrame(animate)
+    }
+
+    frame = requestAnimationFrame(animate)
+    return () => {
+      cancelAnimationFrame(frame)
+      lastTimeRef.current = 0
+    }
+  }, [isFormOpen, isPaused, reviews.length])
 
   useEffect(() => {
     if (!isFormOpen) return undefined
@@ -147,7 +156,9 @@ function Reviews() {
     }
 
     setReviews((current) => [newReview, ...current])
-    setCurrentIndex(0)
+    positionRef.current = 0
+    directionRef.current = -1
+    if (trackRef.current) trackRef.current.style.transform = 'translate3d(0, 0, 0)'
 
     setName('')
     setProduct('all')
@@ -158,24 +169,7 @@ function Reviews() {
     setToastMessage('Your review has been added!')
   }
 
-  function prevSlide() {
-    setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1))
-  }
-
-  function nextSlide() {
-    setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1))
-  }
-
-  const gap = cardsPerView === 1 ? 0 : cardsPerView === 2 ? 16 : 22
-
-  const trackStyle = {
-    transform: `translateX(-${currentIndex * (100 / cardsPerView)}%)`,
-    gap: `${gap}px`
-  }
-
-  const cardStyle = {
-    flex: `0 0 calc(${100 / cardsPerView}% - ${(cardsPerView - 1) * gap / cardsPerView}px)`
-  }
+  const slides = reviews.length > 0 ? [...reviews, ...reviews] : []
 
   return (
     <section className="reviews reviews-section-block" id="reviews">
@@ -203,24 +197,23 @@ function Reviews() {
             <button
               type="button"
               className="reviews-carousel-arrow reviews-carousel-arrow-prev"
-              onClick={prevSlide}
-              aria-label="Previous reviews"
+              onClick={() => { directionRef.current = -1 }}
+              aria-label="Scroll reviews backwards"
             >
               &#8249;
             </button>
 
             <div className="reviews-carousel-viewport">
-              <div className="reviews-carousel-track" style={trackStyle}>
-                {reviews.map((review) => (
+              <div className="reviews-carousel-track" ref={trackRef}>
+                {slides.map((review, index) => (
                   <div
                     className="review-card reviews-carousel-card"
-                    key={review.id || `${review.name}-${review.product}-${review.message}`}
-                    style={cardStyle}
+                    key={`${review.id || `${review.name}-${review.product}-${review.message}`}-${index}`}
                   >
                     <div>
                       <div className="review-card-top">
                         <span>{productNames[review.product]}</span>
-                        <small>{review.isSample ? 'Sample Review' : 'New Review'}</small>
+                        {!review.isSample && <small>New Review</small>}
                       </div>
                       {review.rating > 0 && (
                         <div className="review-card-stars" aria-label={`${review.rating} out of 5 stars`}>
@@ -240,24 +233,11 @@ function Reviews() {
             <button
               type="button"
               className="reviews-carousel-arrow reviews-carousel-arrow-next"
-              onClick={nextSlide}
-              aria-label="Next reviews"
+              onClick={() => { directionRef.current = 1 }}
+              aria-label="Scroll reviews forwards"
             >
               &#8250;
             </button>
-          </div>
-
-          <div className="reviews-carousel-dots" aria-label="Review position">
-            {Array.from({ length: maxIndex + 1 }).map((_, index) => (
-              <button
-                key={index}
-                type="button"
-                className={`reviews-carousel-dot${index === currentIndex ? ' active' : ''}`}
-                onClick={() => setCurrentIndex(index)}
-                aria-label={`Go to review group ${index + 1}`}
-                aria-pressed={index === currentIndex}
-              />
-            ))}
           </div>
         </div>
       </div>

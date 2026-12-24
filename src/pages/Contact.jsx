@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import '../styles/Contact.css';
 import hero_bg from '../assets/contact_bg.png'
 
+const WHATSAPP_NUMBER = '919106233544'
+
 function Contact() {
   const initialForm = {
     name: '',
@@ -61,6 +63,22 @@ function Contact() {
       return
     }
 
+    const inquiryText = [
+      'Hello H. eight, I would like to send an inquiry:',
+      '',
+      `Name: ${form.name.trim()}`,
+      `WhatsApp Number: ${form.contact.trim()}`,
+      `Inquiry Type: ${form.inquiryType}`,
+      `Product of Interest: ${form.product}`,
+      `Message: ${form.message.trim()}`,
+    ].join('\n')
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(inquiryText)}`
+    const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
+    if (!opened) {
+      window.location.href = whatsappUrl
+    }
+
     setToastMessage('Inquiry submitted successfully!')
     setForm(initialForm)
     setErrors({})
@@ -93,7 +111,7 @@ function Contact() {
               for instant order and product support.
             </small>
             <a
-              href={`https://wa.me/919106233544?text=${encodeURIComponent('Hello, I would like to know more about H. eight products.')}`}
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hello, I would like to know more about H. Eight products.')}`}
               target="_blank"
               rel="noreferrer"
               className="contact-button"
@@ -103,7 +121,7 @@ function Contact() {
           </div>    
 
           <div className="contact-social-channels" id="social-channels">
-            <h3>Social Media</h3>
+            <h3>Find us</h3>
             <div className="contact-socials">
               <a
                 href="https://www.instagram.com/h.eight.india?fqnt=OXBoNWQ0eHgycmZr"
@@ -112,7 +130,6 @@ function Contact() {
                 className="contact-social-link contact-social-instagram"
                 aria-label="Instagram"
               >
-                <span className="contact-social-text">Follow product updates on Instagram : </span>
                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
                   <defs>
                     <linearGradient id="instaGradient" x1="0" y1="1" x2="1" y2="0">
@@ -128,6 +145,7 @@ function Contact() {
                   <circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" strokeWidth="2" />
                   <circle cx="17" cy="7" r="1.2" fill="#fff" />
                 </svg>
+                <span className="contact-social-text"> Follow product updates on Instagram  </span>
               </a>
 
               <a
@@ -137,11 +155,11 @@ function Contact() {
                 className="contact-social-link contact-social-youtube"
                 aria-label="YouTube"
               >
-                <span className="contact-social-text">Watch demos and care tips on YouTube :</span>
                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
                   <rect x="2" y="5" width="20" height="14" rx="5" fill="#FF0000" />
                   <path d="M10 9l6 3-6 3z" fill="#fff" />
                 </svg>
+                <span className="contact-social-text"> Watch demos and care tips on YouTube </span>
               </a>
             </div>
           </div>
@@ -149,7 +167,7 @@ function Contact() {
 
         <div className="contact-form-card">
           <h2>Send an Inquiry</h2>
-          <p>Tell us which H. eight product you are inquiring about.</p>
+          <p>Tell us which H.Eight product you are inquiring about.</p>
           <form onSubmit={handleSubmit} noValidate>
             <div className="contact-fields">
               <div className={`contact-field${errors.name ? ' has-error' : ''}`}>
@@ -224,7 +242,7 @@ function Contact() {
                 id="contact-message"
                 name="message"
                 rows="4"
-                placeholder="Share your motorcycle model, chain type, or order quantity..."
+                placeholder="Share your motorcycle model, chain type or order quantity..."
                 value={form.message}
                 onChange={handleChange}
                 aria-invalid={Boolean(errors.message)}

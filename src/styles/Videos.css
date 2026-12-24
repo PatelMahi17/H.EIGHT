@@ -270,14 +270,120 @@
   color: var(--ink-muted);
   font-size: 15px;
   line-height: 1.8;
+  text-align: justify;
 }
 
 /* VIDEO LIST */
 
 .videos-section .videos-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  align-items: center;
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 7;
+}
+
+/* STEPS ON LEFT - 4 OF 16 COLUMNS (ABOVE EMBERS) */
+
+.videos-steps {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  position: relative;
+  z-index: 7;
+}
+
+.videos-steps-title {
+  width: auto;
+  margin: 0 0 10px;
+  padding: 0 0 8px;
+  border: none;
+  border-bottom: 1px solid rgba(126, 217, 154, 0.45);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-align: left;
+  white-space: nowrap;
+  text-shadow: 0 0 8px rgba(126, 217, 154, 0.25);
+}
+
+.videos-flow-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.videos-step {
+  width: 100%;
+  padding: 5px 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: transparent;
+  border: none;
+  color: #E6EFE6;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  position: relative;
+  z-index: 7;
+}
+
+.videos-step-bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(230, 239, 230, 0.45);
+  flex-shrink: 0;
+  animation: bulletGlow 3.6s linear infinite;
+  animation-delay: calc(var(--step-index, 0) * 0.6s);
+}
+
+.videos-step-end {
+  font-weight: 600;
+}
+
+@keyframes bulletGlow {
+  0%, 12% {
+    background: #E8D5B5;
+    box-shadow:
+      0 0 6px rgba(232, 213, 181, 0.7),
+      0 0 12px rgba(212, 184, 138, 0.35);
+  }
+  18%, 100% {
+    background: rgba(230, 239, 230, 0.45);
+    box-shadow: none;
+  }
+}
+
+/* FEATURED EXAMPLE VIDEO ON RIGHT - 12 OF 16 COLUMNS (ABOVE EMBERS) */
+
+.videos-featured {
+  grid-column: span 12;
+  position: relative;
+  z-index: 7;
+  border-radius: 14px;
+  overflow: hidden;
+  border: none;
+  box-shadow: none;
+}
+
+.videos-featured-video {
+  display: block;
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
 }
 
 /* VIDEO CARD */
@@ -286,6 +392,7 @@
   display: block;
   background: #1B2B20;
   border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
   overflow: hidden;
   transition: 0.3s ease;
   text-decoration: none;
@@ -301,7 +408,7 @@
 
 .videos-section .video-image {
   position: relative;
-  height: 220px;
+  height: 190px;
   background: none;
   display: flex;
   align-items: center;
@@ -326,15 +433,15 @@
 
 .videos-section .video-play {
   position: absolute;
-  width: 58px;
-  height: 58px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--accent);
   color: #080D0B;
-  font-size: 23px;
+  font-size: 20px;
   transition: 0.3s ease;
   border: none;
 }
@@ -346,29 +453,29 @@
 /* VIDEO DETAILS */
 
 .videos-section .video-info {
-  padding: 22px;
+  padding: 18px;
 }
 
 .videos-section .video-number {
   color: var(--accent);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 2px;
-  margin-bottom: 12px;
+  margin-bottom: 9px;
 }
 
 .videos-section .video-info h3 {
   color: var(--ink);
-  font-size: 19px;
+  font-size: 15px;
   line-height: 1.4;
   font-weight: 500;
-  margin-bottom: 12px;
+  margin-bottom: 9px;
 }
 
 .videos-section .video-info p {
   color: var(--ink-muted);
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 12px;
+  line-height: 1.75;
   margin-bottom: 0;
 }
 
@@ -418,11 +525,11 @@
 
   .videos-section .videos-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    gap: 16px;
   }
 
   .videos-section .video-image {
-    height: 190px;
+    height: 170px;
   }
 
   .videos-section .video-info {
@@ -510,7 +617,7 @@
   }
 
   .videos-section .video-image {
-    height: 180px;
+    height: 165px;
   }
 
   .videos-section .video-info {
@@ -518,11 +625,11 @@
   }
 
   .videos-section .video-info h3 {
-    font-size: 17px;
+    font-size: 15px;
   }
 
   .videos-section .video-info p {
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .videos-section .video-play {
@@ -674,24 +781,24 @@
   }
 
   .videos-section .video-number {
-    font-size: 10px;
-    margin-bottom: 9px;
+    font-size: 9px;
+    margin-bottom: 8px;
   }
 
   .videos-section .video-info h3 {
-    font-size: 16px;
-    margin-bottom: 9px;
+    font-size: 14px;
+    margin-bottom: 8px;
   }
 
   .videos-section .video-info p {
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.7;
   }
 
   .videos-section .video-play {
     width: 46px;
     height: 46px;
-    font-size: 19px;
+    font-size: 17px;
   }
 }
 
@@ -729,7 +836,7 @@
   }
 
   .videos-section .video-info h3 {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .video-modal h3 {
@@ -763,4 +870,117 @@
 .videos-section video,
 .videos-section img {
   max-width: 100%;
+}
+
+/* VIDEO SHOWCASE RESPONSIVE (LOOP VIDEO + STEPS) */
+
+/* LAPTOP (UP TO 1100px / 1024px): KEEP STEPS LEFT AND VIDEO RIGHT SIDE BY SIDE */
+@media (max-width: 1100px) {
+  .videos-section .videos-list {
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .videos-steps {
+    grid-column: span 4;
+  }
+
+  .videos-featured {
+    grid-column: span 12;
+  }
+
+  .videos-featured-video {
+    height: 340px;
+  }
+
+  .videos-steps-title {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+
+  .videos-step {
+    font-size: 13px;
+    gap: 10px;
+  }
+
+  .videos-step-bullet {
+    width: 7px;
+    height: 7px;
+  }
+}
+
+/* TABLET: KEEP STEPS LEFT AND VIDEO RIGHT SIDE BY SIDE */
+@media (max-width: 768px) {
+  .videos-section .videos-list {
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .videos-steps {
+    grid-column: span 4;
+  }
+
+  .videos-featured {
+    grid-column: span 12;
+  }
+
+  .videos-featured-video {
+    height: 300px;
+  }
+
+  .videos-steps-title {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+
+  .videos-step {
+    font-size: 13px;
+    gap: 10px;
+  }
+
+  .videos-step-bullet {
+    width: 7px;
+    height: 7px;
+  }
+}
+
+/* MOBILE: STACK VIDEO FIRST, STEPS BELOW */
+@media (max-width: 576px) {
+  .videos-section .videos-list {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .videos-featured,
+  .videos-steps {
+    grid-column: auto;
+  }
+
+  .videos-featured {
+    order: 1;
+  }
+
+  .videos-steps {
+    order: 2;
+  }
+
+  .videos-featured-video {
+    height: 240px;
+  }
+
+  .videos-steps-title {
+    font-size: 13px;
+    letter-spacing: 2.5px;
+  }
+
+  .videos-step {
+    padding: 5px 0;
+    font-size: 14px;
+    gap: 14px;
+  }
+
+  .videos-step-bullet {
+    width: 8px;
+    height: 8px;
+  }
 }

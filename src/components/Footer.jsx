@@ -58,11 +58,11 @@ function Footer() {
             <h4 className="footer-heading">Connect</h4>
             <ul className="footer-links">
               <li>
-                <a href={`https://wa.me/919106233544?text=${encodeURIComponent('Hello, I would like to know more about H. eight products.')}`} target="_blank" rel="noreferrer">
+                <a href={`https://wa.me/919106233544?text=${encodeURIComponent('Hello, I would like to know more about H. Eight products.')}`} target="_blank" rel="noreferrer">
                   WhatsApp Inquiry
                 </a>
               </li>
-              <li><a href="/contact#social-channels">Social Media</a></li>
+              <li><a href="/contact#social-channels">Find us</a></li>
             </ul>
           </div>
         </div>

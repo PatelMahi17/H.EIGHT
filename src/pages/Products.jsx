@@ -136,6 +136,7 @@ function Products() {
               style={{ transitionDelay: `${index * 90}ms` }}
             >
               <div className="product-visual">
+                <div className="product-card-glow" aria-hidden="true" />
                 <div className="product-visual-top">
                   <span className="product-tag">{product.step}</span>
                   <span className="product-volume">{product.volume}</span>

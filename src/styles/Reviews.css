@@ -85,24 +85,25 @@
   color: var(--accent);
 }
 
-/* REVIEW CARDS */
+/* REVIEW CARDS - INFINITE MARQUEE */
 
 .review-card {
-  background: #1B2B20;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 25px;
+  background: rgba(210, 235, 218, 0.05);
+  border: 1px solid rgba(126, 217, 154, 0.55);
+  box-shadow: 0 0 0 1px rgba(126, 217, 154, 0.18), 0 0 14px rgba(126, 217, 154, 0.22);
+  border-radius: 0;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 30px;
-  min-height: 230px;
-  transition: 0.3s;
+  gap: 20px;
+  min-height: 195px;
+  transition: border-color 0.3s ease, background 0.3s ease;
 }
 
 .review-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-4px);
+  border-color: rgba(150, 235, 175, 0.9);
+  background: rgba(210, 235, 218, 0.09);
 }
 
 .review-card-top {
@@ -150,7 +151,7 @@
   font-size: 14px;
 }
 
-/* CAROUSEL */
+/* CAROUSEL - CONTINUOUS INFINITE LOOP */
 
 .reviews-carousel {
   display: grid;
@@ -162,16 +163,19 @@
 .reviews-carousel-viewport {
   overflow: hidden;
   width: 100%;
+  padding: 14px 0;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
 }
 
 .reviews-carousel-track {
   display: flex;
-  gap: 22px;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  gap: 18px;
   will-change: transform;
 }
 
 .reviews-carousel-card {
+  flex: 0 0 clamp(210px, 23vw, 285px);
   min-width: 0;
 }
 
@@ -199,33 +203,6 @@
 
 .reviews-carousel-arrow:active {
   transform: translateY(0);
-}
-
-.reviews-carousel-dots {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 26px;
-}
-
-.reviews-carousel-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: none;
-  padding: 0;
-  background: rgba(255, 255, 255, 0.22);
-  cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.reviews-carousel-dot:hover {
-  background: rgba(255, 255, 255, 0.5);
-}
-
-.reviews-carousel-dot.active {
-  background: var(--accent);
-  transform: scale(1.2);
 }
 
 /* MODAL */
@@ -485,13 +462,17 @@
   }
 
   .reviews-carousel-track {
-    gap: 16px;
+    gap: 14px;
+  }
+
+  .reviews-carousel-card {
+    flex: 0 0 clamp(200px, 42vw, 260px);
   }
 
   .review-card {
-    padding: 20px;
-    min-height: 220px;
-    gap: 22px;
+    padding: 18px;
+    min-height: 185px;
+    gap: 16px;
   }
 
   .review-message {
@@ -561,14 +542,14 @@
     height: 42px;
   }
 
-  .reviews-carousel-dots {
-    margin-top: 18px;
+  .reviews-carousel-card {
+    flex: 0 0 74%;
   }
 
   .review-card {
     min-height: auto;
-    padding: 21px;
-    gap: 22px;
+    padding: 17px;
+    gap: 14px;
   }
 
   .review-card-top span {
