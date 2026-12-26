@@ -759,11 +759,28 @@
   margin-bottom: 15px;
 }
 
-.how-section .how-step p {
+.how-step p {
   color: var(--ink-muted);
   font-size: 13px;
   line-height: 1.8;
   margin: 0;
+}
+
+/* Home page How It Works cards - slightly smaller text */
+.how-section .how-step-number {
+  font-size: 10px;
+  margin-bottom: 24px;
+}
+
+.how-section .how-step h3 {
+  font-size: 14px;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.how-section .how-step p {
+  font-size: 10px;
+  line-height: 1.65;
 }
 
 .how-section .how-banner {

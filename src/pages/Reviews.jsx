@@ -194,15 +194,6 @@ function Reviews() {
             onFocus={() => setIsPaused(true)}
             onBlur={() => setIsPaused(false)}
           >
-            <button
-              type="button"
-              className="reviews-carousel-arrow reviews-carousel-arrow-prev"
-              onClick={() => { directionRef.current = -1 }}
-              aria-label="Scroll reviews backwards"
-            >
-              &#8249;
-            </button>
-
             <div className="reviews-carousel-viewport">
               <div className="reviews-carousel-track" ref={trackRef}>
                 {slides.map((review, index) => (
@@ -229,15 +220,6 @@ function Reviews() {
                 ))}
               </div>
             </div>
-
-            <button
-              type="button"
-              className="reviews-carousel-arrow reviews-carousel-arrow-next"
-              onClick={() => { directionRef.current = 1 }}
-              aria-label="Scroll reviews forwards"
-            >
-              &#8250;
-            </button>
           </div>
         </div>
       </div>

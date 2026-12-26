@@ -154,10 +154,7 @@
 /* CAROUSEL - CONTINUOUS INFINITE LOOP */
 
 .reviews-carousel {
-  display: grid;
-  grid-template-columns: 52px minmax(0, 1fr) 52px;
-  align-items: center;
-  gap: 16px;
+  display: block;
 }
 
 .reviews-carousel-viewport {
