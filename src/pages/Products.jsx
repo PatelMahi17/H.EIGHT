@@ -4,6 +4,7 @@ import '../styles/Products.css'
 import hero_bg from '../assets/product_bg.png'
 import cleaner from '../assets/cleaner.png'
 import lube from '../assets/lube.png'
+import combo from '../assets/product.png'
 
 const PRODUCTS = [
   {
@@ -47,6 +48,26 @@ const PRODUCTS = [
     ],
     image: lube,
     accent: 'lube',
+  },
+  {
+    id: 'combo',
+    step: '03 / COMPLETE CARE',
+    volume: '2 x 200 ML',
+    brand: 'H. EIGHT / MOTORCYCLE CARE',
+    name: 'Chain Care Combo Pack',
+    tagline: 'CLEAN. LUBE. RIDE.',
+    description:
+      'The complete H. eight chain-care duo. Pair the Advanced Chain Cleaner with 100% Synthetic Chain Lube for a full clean-and-protect ritual that keeps your motorcycle chain smooth, quiet and ready for every ride.',
+    features: [
+      'Complete clean + lubricate routine',
+      'Includes Chain Cleaner (200 ML)',
+      'Includes 100% Synthetic Chain Lube (200 ML)',
+      'Pocket-ready duo for rides',
+      'Built for everyday motorcycle care',
+      'Consistent H. eight performance',
+    ],
+    image: combo,
+    accent: 'combo',
   },
 ]
 
@@ -107,7 +128,7 @@ function Products() {
 
             <div className="products-page-hero-meta">
               <div className="products-page-hero-meta-item">
-                <strong>02</strong>
+                <strong>03</strong>
                 <span>Purpose-built Products</span>
               </div>
               <div className="products-page-hero-meta-divider" aria-hidden="true" />

@@ -452,32 +452,35 @@
   gap: 0;
   position: relative;
   z-index: 6;
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
   overflow: hidden;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 0 38px rgba(255, 255, 255, 0.22),
+    0 0 90px rgba(255, 255, 255, 0.12),
+    0 16px 36px rgba(0, 0, 0, 0.2);
   transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .products-page .product-page-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.26);
 }
 
 /* Cleaner color */
 .products-page .product-page-card.cleaner {
-  border-color: rgba(255, 90, 31, 0.24);
+  border-color: rgba(255, 90, 31, 0.48);
 }
 .products-page .product-page-card.cleaner:hover {
-  border-color: rgba(255, 90, 31, 0.52);
+  border-color: rgba(255, 90, 31, 0.68);
 }
 
 /* Lube color */
 .products-page .product-page-card.lube {
-  border-color: rgba(163, 255, 18, 0.22);
+  border-color: rgba(163, 255, 18, 0.46);
 }
 .products-page .product-page-card.lube:hover {
-  border-color: rgba(163, 255, 18, 0.48);
+  border-color: rgba(163, 255, 18, 0.66);
 }
 
 /* Reverse card (product right, content left) */
@@ -546,11 +549,11 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 260px;
-  height: 260px;
+  width: 290px;
+  height: 290px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  filter: blur(18px);
+  filter: blur(20px);
   pointer-events: none;
   opacity: 1;
   z-index: 1;
@@ -559,21 +562,43 @@
 .products-page .product-page-card.cleaner .product-card-glow {
   background: radial-gradient(
     circle,
-    rgba(255, 122, 0, 0.22) 0%,
-    rgba(255, 106, 0, 0.08) 45%,
+    rgba(255, 122, 0, 0.3) 0%,
+    rgba(255, 106, 0, 0.11) 45%,
     transparent 72%
   );
 }
 .products-page .product-page-card.lube .product-card-glow {
   background: radial-gradient(
     circle,
-    rgba(163, 255, 18, 0.2) 0%,
-    rgba(163, 255, 18, 0.07) 45%,
+    rgba(163, 255, 18, 0.27) 0%,
+    rgba(163, 255, 18, 0.1) 45%,
     transparent 72%
   );
 }
+.products-page .product-page-card.combo {
+  border-color: rgba(255, 122, 0, 0.55);
+}
+.products-page .product-page-card.combo .product-card-glow {
+  background: radial-gradient(
+    circle,
+    rgba(255, 90, 31, 0.32) 0%,
+    rgba(163, 255, 18, 0.2) 48%,
+    transparent 74%
+  );
+}
+.products-page .product-page-card.combo .product-tag,
+.products-page .product-page-card.combo .product-feature-heading {
+  color: #FF8A5E;
+}
+.products-page .product-page-card.combo .product-tagline {
+  color: #E4FFC2;
+}
+.products-page .product-page-card.combo .product-feature-dot {
+  background: #A3FF12;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.12);
+}
 .products-page .product-page-card:hover .product-card-glow {
-  transform: translate(-50%, -50%) scale(1.1);
+  transform: translate(-50%, -50%);
   opacity: 1;
 }
 
@@ -700,29 +725,39 @@
   justify-content: center;
   min-width: 140px;
   padding: 12px 20px;
-  background: #FF5A1F;
-  color: #080D0B;
+  background: transparent;
+  color: #FF5A1F;
   text-decoration: none;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
   border: 1px solid #FF5A1F;
   border-radius: 999px;
-  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 .products-page .product-button:hover {
-  background: transparent;
-  color: #FF5A1F;
+  background: #FF5A1F;
+  color: #080D0B;
   transform: translateY(-1px);
 }
 .products-page .product-page-card.lube .product-button {
-  background: #A3FF12;
+  background: transparent;
   border-color: #A3FF12;
-  color: #1B2B20;
+  color: #A3FF12;
 }
 .products-page .product-page-card.lube .product-button:hover {
+  background: #A3FF12;
+  color: #1B2B20;
+}
+.products-page .product-page-card.combo .product-button {
   background: transparent;
-  color: #A3FF12;
+  border-color: #FF5A1F;
+  color: #FF5A1F;
+}
+.products-page .product-page-card.combo .product-button:hover {
+  background: linear-gradient(90deg, #FF5A1F, #A3FF12);
+  border-color: transparent;
+  color: #080D0B;
 }
 
 .products-page .product-note {
@@ -1096,7 +1131,7 @@
   }
 
   .products-page .product-page-card {
-    border-radius: 18px;
+    border-radius: 28px;
   }
 
   .products-page .product-visual {

@@ -8,6 +8,7 @@ import Products from './pages/Products.jsx'
 import HowItWorks from './pages/HowItWorks.jsx'
 import Reviews from './pages/Reviews.jsx'
 import Contact from './pages/Contact.jsx'
+import { PrivacyPolicyPage, TermsPage } from './pages/Legal.jsx'
 import Embers from './components/Embers.jsx'
 import './App.css';
 import './styles/Home.css';
@@ -18,7 +19,8 @@ import './styles/Products.css';
 import './styles/Reviews.css';
 import './styles/Videos.css';
 import './styles/Header.css';
-import './styles/Footer.css'
+import './styles/Footer.css';
+import './styles/Legal.css'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -51,6 +53,9 @@ function App() {
           <Route path="/videos" element={<Navigate to="/how-it-works" replace />} />
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/terms-of-care" element={<Navigate to="/terms" replace />} />
         </Routes>
       </main>
       <Footer />

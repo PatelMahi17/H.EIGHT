@@ -361,10 +361,22 @@
 
 .hero-product-cleaner img {
   transform: rotate(-12deg);
+  animation: heroProductFloat 4.4s ease-in-out infinite;
 }
 
 .hero-product-lube img {
   transform: rotate(12deg);
+  animation: heroProductFloat 4.4s ease-in-out infinite;
+}
+
+@keyframes heroProductFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -14px;
+  }
 }
 
 .hero-product-cleaner:hover img {
@@ -885,18 +897,19 @@ section {
   position: absolute;
   left: 50%;
   top: 52%;
-  width: min(60%, 340px);
-  height: min(22vw, 130px);
+  width: min(72%, 420px);
+  height: min(28vw, 180px);
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(ellipse at center,
-    color-mix(in srgb, var(--product-accent, #228B45) 28%, transparent) 0%,
-    color-mix(in srgb, var(--product-accent, #228B45) 10%, transparent) 40%,
-    transparent 72%);
-  filter: blur(10px);
+    color-mix(in srgb, var(--product-accent, #228B45) 55%, transparent) 0%,
+    color-mix(in srgb, var(--product-accent, #228B45) 28%, transparent) 35%,
+    color-mix(in srgb, var(--product-accent, #228B45) 10%, transparent) 58%,
+    transparent 75%);
+  filter: blur(18px);
   pointer-events: none;
   z-index: 0;
-  transition: background 0.35s ease;
+  transition: background 0.35s ease, opacity 0.35s ease;
 }
 
 @keyframes homeProductFloat {
@@ -923,7 +936,28 @@ section {
   will-change: transform;
 }
 
+.home-product-image-stage::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  width: min(58%, 320px);
+  height: min(58%, 320px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at center,
+    color-mix(in srgb, var(--product-accent, #228B45) 50%, transparent) 0%,
+    color-mix(in srgb, var(--product-accent, #228B45) 22%, transparent) 38%,
+    transparent 72%);
+  filter: blur(26px);
+  z-index: 0;
+  pointer-events: none;
+  transition: background 0.35s ease;
+}
+
 .home-product-bottle {
+  position: relative;
+  z-index: 1;
   width: auto;
   max-width: 85%;
   max-height: 420px;
@@ -985,23 +1019,32 @@ section {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: rgba(210, 235, 218, 0.05);
-  border: 1px solid rgba(126, 217, 154, 0.55);
-  box-shadow: 0 0 0 1px rgba(126, 217, 154, 0.18), 0 0 14px rgba(126, 217, 154, 0.22);
+  background: rgba(210, 235, 218, 0.06);
+  border: 1px solid rgba(126, 217, 154, 0.75);
+  box-shadow:
+    0 0 0 1px rgba(126, 217, 154, 0.35),
+    0 0 24px rgba(126, 217, 154, 0.4),
+    0 0 56px rgba(126, 217, 154, 0.2);
   animation: productDetailsIn 0.18s ease both;
 }
 
 /* 1st product - neon orange, 2nd product - neon green */
 .home-product-showcase.cleaner .home-product-content {
-  background: rgba(255, 122, 0, 0.035);
-  border-color: rgba(255, 122, 0, 0.45);
-  box-shadow: 0 0 0 1px rgba(255, 122, 0, 0.12), 0 0 12px rgba(255, 106, 0, 0.2);
+  background: rgba(255, 122, 0, 0.06);
+  border-color: rgba(255, 122, 0, 0.7);
+  box-shadow:
+    0 0 0 1px rgba(255, 122, 0, 0.3),
+    0 0 24px rgba(255, 106, 0, 0.38),
+    0 0 56px rgba(255, 90, 31, 0.2);
 }
 
 .home-product-showcase.lube .home-product-content {
-  background: rgba(163, 255, 18, 0.035);
-  border-color: rgba(163, 255, 18, 0.45);
-  box-shadow: 0 0 0 1px rgba(163, 255, 18, 0.12), 0 0 12px rgba(163, 255, 18, 0.2);
+  background: rgba(163, 255, 18, 0.06);
+  border-color: rgba(163, 255, 18, 0.7);
+  box-shadow:
+    0 0 0 1px rgba(163, 255, 18, 0.3),
+    0 0 24px rgba(163, 255, 18, 0.36),
+    0 0 56px rgba(163, 255, 18, 0.18);
 }
 
 @keyframes productDetailsIn {

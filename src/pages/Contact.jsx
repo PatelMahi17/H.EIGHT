@@ -148,7 +148,7 @@ function Contact() {
                 aria-label="YouTube"
               >
                 <span className="contact-social-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="#FFFFFF">
+                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="#FFFFFF">
                     <path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.8 1.8c1.5.5 8.8.5 8.8.5s7.3 0 8.8-.5a2.5 2.5 0 0 0 1.8-1.8c.4-1.5.4-4.7.4-4.7Z" />
                     <path d="M9.75 15.02 15.5 12l-5.75-3.02v6.04Z" fill="#FF0000" />
                   </svg>

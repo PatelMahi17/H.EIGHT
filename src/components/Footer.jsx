@@ -73,47 +73,84 @@ function Footer() {
                 </a>
               </li>
             </ul>
+          </div>
+        </div>
 
-            <h4 className="footer-heading footer-heading-follow">Follow us</h4>
-            <div className="footer-social-row">
-              <div className="footer-social-item">
-                <a
-                  href="https://www.instagram.com/h.eight.india?fqnt=OXBoNWQ0eHgycmZr"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="footer-social-link footer-social-instagram"
-                  aria-label="Instagram"
-                >
-                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none">
-                    <rect x="3" y="3" width="18" height="18" rx="5" stroke="#fff" strokeWidth="1.8" />
-                    <circle cx="12" cy="12" r="4.1" stroke="#fff" strokeWidth="1.8" />
-                    <circle cx="17.35" cy="6.65" r="1.15" fill="#fff" />
-                  </svg>
-                </a>
-                <span className="footer-social-label footer-social-label-instagram">Instagram</span>
-              </div>
-              <div className="footer-social-item">
-                <a
-                  href="https://www.youtube.com/@h8hubbautocarebrand"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="footer-social-link footer-social-youtube"
-                  aria-label="YouTube"
-                >
-                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="#FFFFFF">
-                    <path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.8 1.8c1.5.5 8.8.5 8.8.5s7.3 0 8.8-.5a2.5 2.5 0 0 0 1.8-1.8c.4-1.5.4-4.7.4-4.7Z" />
-                    <path d="M9.75 15.02 15.5 12l-5.75-3.02v6.04Z" fill="#FF0000" />
-                  </svg>
-                </a>
-                <span className="footer-social-label footer-social-label-youtube">YouTube</span>
-              </div>
-            </div>
+        <div className="footer-follow">
+          <h4 className="footer-follow-title">FOLLOW US</h4>
+          <div className="footer-follow-cards">
+            <a
+              href="https://www.instagram.com/h.eight.india?fqnt=OXBoNWQ0eHgycmZr"
+              target="_blank"
+              rel="noreferrer"
+              className="footer-follow-card footer-follow-card-instagram"
+              aria-label="Follow H. eight on Instagram"
+            >
+              <span className="footer-follow-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                  <rect x="3" y="3" width="18" height="18" rx="5" stroke="#fff" strokeWidth="1.8" />
+                  <circle cx="12" cy="12" r="4.1" stroke="#fff" strokeWidth="1.8" />
+                  <circle cx="17.35" cy="6.65" r="1.15" fill="#fff" />
+                </svg>
+              </span>
+              <span className="footer-follow-card-body">
+                <span className="footer-follow-card-eyebrow">FOLLOW US ON</span>
+                <span className="footer-follow-card-name">INSTAGRAM</span>
+                <span className="footer-follow-card-handle">@h.eight.india</span>
+              </span>
+              <span className="footer-follow-card-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </span>
+            </a>
+
+            <a
+              href="https://www.youtube.com/@h8hubbautocarebrand"
+              target="_blank"
+              rel="noreferrer"
+              className="footer-follow-card footer-follow-card-youtube"
+              aria-label="Follow H. eight on YouTube"
+            >
+              <span className="footer-follow-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="#FFFFFF">
+                  <path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.8 1.8c1.5.5 8.8.5 8.8.5s7.3 0 8.8-.5a2.5 2.5 0 0 0 1.8-1.8c.4-1.5.4-4.7.4-4.7Z" />
+                  <path d="M9.75 15.02 15.5 12l-5.75-3.02v6.04Z" fill="#FF0000" />
+                </svg>
+              </span>
+              <span className="footer-follow-card-body">
+                <span className="footer-follow-card-eyebrow">FOLLOW US ON</span>
+                <span className="footer-follow-card-name">YOUTUBE</span>
+                <span className="footer-follow-card-handle">@h8hubbeautycarebrand</span>
+              </span>
+              <span className="footer-follow-card-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </span>
+            </a>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <p className="footer-copy">&copy; {new Date().getFullYear()} H. eight . All rights reserved.</p>
-          <p className="footer-note">Dedicated to motorcycle chain cleaning &amp; lubrication.</p>
+          <p className="footer-copy">&copy; {new Date().getFullYear()} H. eight Premium Auto Care. All rights reserved.</p>
+          <p className="footer-credit">
+            Developed with <span className="footer-credit-heart" aria-label="love">♡</span> by{' '}
+            <a
+              href="https://www.techstrota.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="footer-credit-link"
+            >
+              Techstrota
+            </a>
+          </p>
+          <div className="footer-legal-links">
+            <Link to="/privacy-policy" className="footer-credit-link">Privacy Policy</Link>
+            <Link to="/terms" className="footer-credit-link">Terms of Care</Link>
+          </div>
         </div>
       </div>
     </footer>

@@ -112,19 +112,15 @@
   transform: translateX(2px);
 }
 
-.footer-heading-follow {
-  margin-top: 28px;
-}
-
 .footer-links a.footer-whatsapp-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 10px 18px 10px 12px;
+  gap: 8px;
+  padding: 10px 18px;
   border-radius: 999px;
   background: #25D366;
-  color: #FFFFFF;
+  color: #000000;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -134,106 +130,159 @@
 }
 
 .footer-whatsapp-pill-icon {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #FFFFFF;
-  color: #25D366;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  color: #000000;
   flex-shrink: 0;
 }
 
 .footer-links a.footer-whatsapp-pill:hover {
-  color: #FFFFFF;
+  color: #000000;
   transform: translateY(-2px);
   filter: brightness(1.05);
 }
 
-.footer-social-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  margin-top: 0;
-  flex-wrap: wrap;
-}
-
-.footer-social-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  min-width: 56px;
-  max-width: 72px;
-}
-
-.footer-social-label {
-  font-size: 10px;
-  line-height: 1.25;
-  color: #B8C8BC;
-  letter-spacing: 0.02em;
+/* ==========================================
+   FOLLOW US (below divider)
+   ========================================== */
+.footer-follow {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 34px 0 38px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   text-align: center;
 }
 
-.footer-social-label-instagram {
-  color: #E1306C;
+.footer-follow-title {
+  margin: 0 0 24px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #F5F7F2;
 }
 
-.footer-social-label-youtube {
-  color: #FF4D4D;
+.footer-follow-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 530px;
+  margin: 0 auto;
 }
 
-.footer-links a.footer-social-link {
-  width: 42px;
-  height: 42px;
+.footer-follow-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 76px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid #FFFFFF;
+  color: #FFFFFF;
+  text-decoration: none;
+  text-align: left;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, filter 0.28s ease;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.footer-follow-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  filter: brightness(1.03);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
+  color: #FFFFFF;
+}
+
+.footer-follow-card-instagram {
+  background: radial-gradient(circle at 30% 110%, #FEDA75 0%, #FA7E1E 25%, #D62976 50%, #962FBF 75%, #4F5BD5 100%);
+}
+
+.footer-follow-card-youtube {
+  background: #FF0000;
+}
+
+.footer-follow-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+}
+
+.footer-follow-card-instagram .footer-follow-card-icon {
+  background: radial-gradient(circle at 30% 110%, #FEDA75 0%, #FA7E1E 25%, #D62976 50%, #962FBF 75%, #4F5BD5 100%);
+}
+
+.footer-follow-card-youtube .footer-follow-card-icon {
+  background: #FF0000;
+}
+
+.footer-follow-card-icon svg {
+  display: block;
+}
+
+.footer-follow-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.footer-follow-card-eyebrow {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.2;
+}
+
+.footer-follow-card-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin-top: 2px;
+}
+
+.footer-follow-card-handle {
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.95);
+  margin-top: 2px;
+  word-break: break-word;
+}
+
+.footer-follow-card-arrow {
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-  color: #F1F5F2;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
   flex-shrink: 0;
-}
-
-.footer-links a.footer-social-link:hover {
-  transform: translateY(-3px);
-  filter: brightness(1.08);
-}
-
-.footer-social-link svg {
-  display: block;
-}
-
-.footer-links a.footer-social-whatsapp {
-  background: #25D366;
-  border-color: #25D366;
   color: #FFFFFF;
-  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+  margin-left: 4px;
+  transition: transform 0.25s ease, background 0.25s ease;
 }
 
-.footer-links a.footer-social-whatsapp:hover {
-  box-shadow: none;
+.footer-follow-card-arrow svg {
+  width: 15px;
+  height: 15px;
 }
 
-.footer-links a.footer-social-instagram {
-  background: radial-gradient(circle at 30% 110%, #FEDA75 0%, #FA7E1E 25%, #D62976 50%, #962FBF 75%, #4F5BD5 100%);
-  border-color: transparent;
-}
-
-.footer-links a.footer-social-instagram:hover {
-  box-shadow: none;
-}
-
-.footer-links a.footer-social-youtube {
-  background: #c90000;
-  border-color: #d50101;
-}
-
-.footer-links a.footer-social-youtube:hover {
-  box-shadow: none;
+.footer-follow-card:hover .footer-follow-card-arrow {
+  transform: translate(2px, -2px);
+  background: rgba(255, 255, 255, 0.18);
 }
 
 .footer-links a.footer-product-link {
@@ -263,27 +312,57 @@
 }
 
 .footer-bottom {
+  position: relative;
   max-width: 1600px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 26px 0 34px;
+  padding: 26px 0 20px;
   flex-wrap: wrap;
 }
 
-.footer-copy,
-.footer-note {
+.footer-copy {
   font-size: 12px;
   color: #8FA396;
   margin: 0;
 }
 
-.footer-note {
-  color: #7FA88A;
+.footer-credit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  white-space: nowrap;
+  font-size: 12px;
+  color: #8FA396;
 }
 
+.footer-credit-heart {
+  color: var(--accent-light);
+}
+
+.footer-credit-link {
+  color: #F5F7F2;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.footer-credit-link:hover {
+  color: var(--accent-light);
+  text-decoration: underline;
+}
+
+.footer-legal-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
 
 /* ==========================================
    FOOTER RESPONSIVENESS
@@ -417,8 +496,15 @@
     gap: 10px;
   }
 
-  .footer-copy,
-  .footer-note {
+  .footer-credit {
+    position: static;
+    transform: none;
+    order: 3;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .footer-copy {
     font-size: 10px;
     line-height: 1.6;
   }
@@ -452,23 +538,102 @@
   }
 }
 
-@media (max-width: 420px) {
-  .footer-social-row {
+@media (max-width: 960px) {
+  .footer-credit {
+    position: static;
+    transform: none;
+    order: 3;
+    width: 100%;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+/* FOLLOW US RESPONSIVE */
+@media (max-width: 768px) {
+  .footer-follow {
+    padding: 28px 0 30px;
+  }
+
+  .footer-follow-title {
+    margin-bottom: 18px;
+  }
+
+  .footer-follow-cards {
+    gap: 12px;
+    max-width: 460px;
+  }
+
+  .footer-follow-card {
+    padding: 11px 12px;
+    min-height: 72px;
     gap: 10px;
   }
 
-  .footer-social-item {
-    min-width: 48px;
+  .footer-follow-card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 7px;
   }
 
-  .footer-social-label {
-    font-size: 9px;
+  .footer-follow-card-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .footer-follow-card-name {
+    font-size: 20px;
+  }
+
+  .footer-follow-card-handle {
+    font-size: 9.5px;
+  }
+
+  .footer-follow-card-arrow {
+    width: 24px;
+    height: 24px;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-follow-cards {
+    grid-template-columns: 1fr;
+    max-width: 300px;
+  }
+
+  .footer-follow-card {
+    padding: 12px 16px;
+    min-height: 80px;
+    gap: 12px;
+  }
+
+  .footer-follow-card-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .footer-follow-card-name {
+    font-size: 22px;
+  }
+
+  .footer-follow-card-handle {
+    font-size: 10.5px;
+  }
+
+  .footer-follow-card-arrow {
+    width: 28px;
+    height: 28px;
+    margin-left: 4px;
   }
 }
 
 /* PREVENT HORIZONTAL OVERFLOW */
 .site-footer,
 .footer-top,
+.footer-follow,
+.footer-follow-cards,
+.footer-follow-card,
 .footer-bottom {
   min-width: 0;
 }

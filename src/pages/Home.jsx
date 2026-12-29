@@ -8,10 +8,10 @@ import '../styles/Videos.css'
 import '../styles/Contact.css'
 import cleaner from '../assets/cleaner.png'
 import lube from '../assets/lube.png'
-import h8 from '../assets/h8.png'
 import heroBgVideo from '../assets/BG.mp4'
 import realClVideo from '../assets/real_cl.mp4'
 import Reviews from './Reviews'
+import WhyChoose from '../components/WhyChoose'
 
 const PRODUCTS = [
   {
@@ -533,72 +533,8 @@ const resetProductTilt = () => {
 </section>
 
 
-  {/* WHY CHOOSE SECTION */}
-      <section className="home-why-section" id="why">
-        <div className="home-container">
-          <div className="home-why-layout">
-            <div className="home-why-left reveal">
-              <p className="home-label">WHY CHOOSE H. EIGHT</p>
-
-              <h2 className="home-section-title">
-                MADE TO MAKE EVERY <span className="home-highlight">RIDE SMOOTHER.</span>
-              </h2>
-
-              <p className="home-section-text">
-                H. eight doesn't do "good enough." Each formula is built to
-                clean deeper, protect longer and keep your motorcycle chain
-                performing at its peak.
-              </p>
-
-              <div className="home-why-brand">
-                <img src={h8} alt="H. eight logo" />
-                <div>
-                  <h3>The H. eight standard</h3>
-                  <p>
-                    Focused products. Premium formulation. Real chain-care
-                    results.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="home-why-cards">
-              <div className="home-why-card reveal">
-                <p className="home-why-number">01</p>
-                <h3>Deep Cleaning Performance</h3>
-                <p>
-                  Lifts grime, grease and old lube buildup for a clean chain
-                  surface.
-                </p>
-              </div>
-
-              <div className="home-why-card reveal">
-                <p className="home-why-number">02</p>
-                <h3>Smooth Lubrication</h3>
-                <p>
-                  100% synthetic lube for smooth, consistent chain movement.
-                </p>
-              </div>
-
-              <div className="home-why-card reveal">
-                <p className="home-why-number">03</p>
-                <h3>Reduced Friction</h3>
-                <p>
-                  Helps your drivetrain feel sharper and more responsive.
-                </p>
-              </div>
-
-              <div className="home-why-card reveal">
-                <p className="home-why-number">04</p>
-                <h3>Corrosion Protection</h3>
-                <p>
-                  Protects the chain against rust and everyday riding exposure.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* WHY CHOOSE SECTION */}
+      <WhyChoose />
 
       {/* HOW IT WORKS SECTION */}
       <section className="how-section" id="how-it-works">

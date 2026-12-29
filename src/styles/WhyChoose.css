@@ -1,0 +1,592 @@
+/* ==========================================
+   WHY CHOOSE H.EIGHT — HORIZONTAL SOLAR ORBIT
+   ========================================== */
+.why-choose-section {
+  position: relative;
+  padding: 92px 32px 96px;
+  background: #080D0B;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.why-choose-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 58%, rgba(34, 139, 69, 0.12), transparent 72%);
+  pointer-events: none;
+}
+
+.why-choose-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* ---------- Header ---------- */
+.why-choose-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 14px;
+}
+
+.why-choose-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 46px;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #F5F7F2;
+}
+
+.why-choose-title span {
+  color: var(--accent-light);
+}
+
+.why-choose-description {
+  margin: 14px auto 0;
+  max-width: 620px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink-muted);
+}
+
+.why-choose-subtitle {
+  margin: 18px 0 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 139, 69, 0.28);
+  background: rgba(34, 139, 69, 0.06);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #A8C4B0;
+}
+
+.why-choose-subtitle-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   SOLAR SYSTEM STAGE (2 HORIZONTAL RINGS)
+   ========================================== */
+.why-solar-stage {
+  --orbit-ai: 248px;
+  --orbit-ao: 348px;
+  --orbit-squash: 0.5;
+  --orbit-un-squash: 2;
+  --orbit-card-w: 172px;
+  --orbit-card-h: 60px;
+  --orbit-product-w: 166px;
+  --orbit-duration: 56s;
+  position: relative;
+  width: 100%;
+  height: 480px;
+  margin: 0 auto;
+}
+
+/* Pause entire system on hover so cards are easy to read */
+.why-solar-stage:hover .why-orbit-card {
+  animation-play-state: paused;
+}
+
+/* ---------- Two horizontal rings & glow ---------- */
+.why-solar-system {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.why-solar-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Ring 1 — inner ring (odd cards 01, 03, 05 travel on it) */
+.why-solar-ring-inner {
+  width: calc(var(--orbit-ai) * 2);
+  height: calc(var(--orbit-ai) * var(--orbit-squash) * 2);
+  border: 1px solid rgba(45, 169, 90, 0.42);
+  background: radial-gradient(ellipse at center, rgba(34, 139, 69, 0.05) 0%, rgba(34, 139, 69, 0.02) 65%, transparent 100%);
+  box-shadow: 0 0 28px rgba(34, 139, 69, 0.1), inset 0 0 24px rgba(34, 139, 69, 0.06);
+}
+
+/* Ring 2 — outer ring (even cards 02, 04, 06 travel on it) */
+.why-solar-ring-outer {
+  width: calc(var(--orbit-ao) * 2);
+  height: calc(var(--orbit-ao) * var(--orbit-squash) * 2);
+  border: 1px solid rgba(126, 217, 154, 0.28);
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(34, 139, 69, 0.04) 100%);
+  box-shadow: 0 0 36px rgba(34, 139, 69, 0.09);
+}
+
+.why-solar-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--orbit-ai) * 1.5);
+  height: calc(var(--orbit-ai) * var(--orbit-squash) * 1.5);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(45, 169, 90, 0.26) 0%, rgba(34, 139, 69, 0.1) 45%, transparent 72%);
+  filter: blur(26px);
+}
+
+/* ---------- Center product ---------- */
+.why-solar-sun {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: var(--orbit-product-w);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.why-choose-product {
+  width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 26px rgba(34, 139, 69, 0.2));
+  animation: whyChooseFloat 4.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes whyChooseFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ==========================================
+   6 REVOLVING CARDS ON 2 ELLIPTICAL RINGS
+   ========================================== */
+.why-solar-orbits {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  transform: scaleY(var(--orbit-squash));
+  transform-origin: center center;
+  pointer-events: none;
+}
+
+.why-orbit-card {
+  --orbit-r: var(--orbit-ai);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  box-sizing: border-box;
+  width: var(--orbit-card-w);
+  height: var(--orbit-card-h);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 11px;
+  border-radius: 16px;
+  background: rgba(13, 21, 16, 0.96);
+  border: 1px solid rgba(126, 217, 154, 0.28);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(34, 139, 69, 0.08);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  animation: whyOrbitCard var(--orbit-duration) linear infinite;
+  will-change: transform;
+  pointer-events: auto;
+}
+
+.why-orbit-card-inner {
+  --orbit-r: var(--orbit-ai);
+}
+
+.why-orbit-card-outer {
+  --orbit-r: var(--orbit-ao);
+}
+
+/*
+ * Inside scaleY(s) parent: counter-scale by 1/s so cards stay unsquashed,
+ * and use rotate(a) translateX(R) rotate(-a) so centers trace the matching
+ * inner/outer ellipse while the card itself stays perfectly upright.
+ * All 6 cards share one duration/direction so inner & outer rings stay
+ * staggered by 60deg and never collide.
+ */
+@keyframes whyOrbitCard {
+  from {
+    transform: rotate(var(--angle)) translateX(var(--orbit-r)) rotate(calc(var(--angle) * -1)) scaleY(var(--orbit-un-squash)) translate(-50%, -50%);
+  }
+  to {
+    transform: rotate(calc(var(--angle) + 360deg)) translateX(var(--orbit-r)) rotate(calc(var(--angle) * -1 - 360deg)) scaleY(var(--orbit-un-squash)) translate(-50%, -50%);
+  }
+}
+
+.why-orbit-card:hover {
+  border-color: rgba(45, 169, 90, 0.85);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), 0 0 26px rgba(45, 169, 90, 0.28);
+}
+
+.why-orbit-card-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: var(--accent-light);
+  background: rgba(34, 139, 69, 0.14);
+  border: 1px solid rgba(45, 169, 90, 0.28);
+}
+
+.why-orbit-card-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.why-orbit-card-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.why-orbit-card-num {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: var(--accent-light);
+}
+
+.why-orbit-card-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #F5F7F2;
+}
+
+/* Cleaner orange accent */
+.why-orbit-card-cleaner {
+  border-color: rgba(255, 90, 31, 0.38);
+}
+
+.why-orbit-card-cleaner .why-orbit-card-icon {
+  color: #FF7A45;
+  background: rgba(255, 90, 31, 0.13);
+  border-color: rgba(255, 90, 31, 0.34);
+}
+
+.why-orbit-card-cleaner .why-orbit-card-num {
+  color: #FF7A45;
+}
+
+.why-orbit-card-cleaner:hover {
+  border-color: rgba(255, 90, 31, 0.8);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), 0 0 26px rgba(255, 90, 31, 0.22);
+}
+
+/* Lube neon green accent */
+.why-orbit-card-lube {
+  border-color: rgba(163, 255, 18, 0.36);
+}
+
+.why-orbit-card-lube .why-orbit-card-icon {
+  color: #A3FF12;
+  background: rgba(163, 255, 18, 0.11);
+  border-color: rgba(163, 255, 18, 0.32);
+}
+
+.why-orbit-card-lube .why-orbit-card-num {
+  color: #A3FF12;
+}
+
+.why-orbit-card-lube:hover {
+  border-color: rgba(163, 255, 18, 0.75);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), 0 0 26px rgba(163, 255, 18, 0.2);
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 1220px) {
+  .why-solar-stage {
+    --orbit-ai: 214px;
+    --orbit-ao: 292px;
+    --orbit-card-w: 156px;
+    --orbit-card-h: 56px;
+    --orbit-product-w: 140px;
+    height: 412px;
+  }
+
+  .why-orbit-card {
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 14px;
+  }
+
+  .why-orbit-card-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+
+  .why-orbit-card-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .why-orbit-card-num {
+    font-size: 8.5px;
+  }
+
+  .why-orbit-card-title {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .why-solar-stage {
+    --orbit-ai: 180px;
+    --orbit-ao: 242px;
+    --orbit-card-w: 134px;
+    --orbit-card-h: 50px;
+    --orbit-product-w: 114px;
+    height: 348px;
+  }
+
+  .why-orbit-card {
+    gap: 7px;
+    padding: 7px 9px;
+    border-radius: 12px;
+  }
+
+  .why-orbit-card-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+
+  .why-orbit-card-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .why-orbit-card-num {
+    font-size: 8px;
+  }
+
+  .why-orbit-card-title {
+    font-size: 10.5px;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 860px) {
+  .why-choose-section {
+    padding: 80px 24px 84px;
+  }
+
+  .why-solar-stage {
+    --orbit-ai: 148px;
+    --orbit-ao: 198px;
+    --orbit-card-w: 116px;
+    --orbit-card-h: 45px;
+    --orbit-product-w: 88px;
+    height: 292px;
+  }
+
+  .why-orbit-card {
+    gap: 6px;
+    padding: 6px 7px;
+  }
+
+  .why-orbit-card-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+  }
+
+  .why-orbit-card-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .why-orbit-card-num {
+    font-size: 8px;
+    margin-bottom: 1px;
+  }
+
+  .why-orbit-card-title {
+    font-size: 10px;
+    line-height: 1.2;
+  }
+}
+
+/* Phones: compact grid cards on 2 slightly deeper horizontal rings */
+@media (max-width: 680px) {
+  .why-choose-section {
+    padding: 64px 14px 68px;
+  }
+
+  .why-choose-title {
+    font-size: 34px;
+  }
+
+  .why-choose-description {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .why-solar-stage {
+    --orbit-ai: 103px;
+    --orbit-ao: 122px;
+    --orbit-squash: 0.68;
+    --orbit-un-squash: 1.4706;
+    --orbit-card-w: 80px;
+    --orbit-card-h: 48px;
+    --orbit-product-w: 64px;
+    height: 240px;
+  }
+
+  .why-orbit-card {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: 14px auto;
+    justify-content: center;
+    align-items: center;
+    column-gap: 4px;
+    row-gap: 2px;
+    padding: 4px 5px;
+    border-radius: 11px;
+    background: rgba(13, 21, 16, 0.98);
+  }
+
+  .why-orbit-card-body {
+    display: contents;
+  }
+
+  .why-orbit-card-icon {
+    width: 14px;
+    height: 14px;
+    background: transparent;
+    border-color: transparent;
+    border-radius: 0;
+  }
+
+  .why-orbit-card-cleaner .why-orbit-card-icon,
+  .why-orbit-card-lube .why-orbit-card-icon {
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .why-orbit-card-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .why-orbit-card-num {
+    display: inline-block;
+    margin: 0;
+    font-size: 8.5px;
+    letter-spacing: 0.06em;
+    align-self: center;
+  }
+
+  .why-orbit-card-title {
+    grid-column: 1 / -1;
+    font-size: 9px;
+    line-height: 1.15;
+    text-align: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .why-choose-title {
+    font-size: 30px;
+  }
+
+  .why-solar-stage {
+    --orbit-ai: 96px;
+    --orbit-ao: 114px;
+    --orbit-card-w: 76px;
+    --orbit-card-h: 44px;
+    --orbit-product-w: 58px;
+    height: 226px;
+  }
+
+  .why-orbit-card {
+    padding: 4px;
+    column-gap: 3px;
+  }
+
+  .why-orbit-card-title {
+    font-size: 8.5px;
+  }
+}
+
+@media (max-width: 360px) {
+  .why-solar-stage {
+    --orbit-ai: 83px;
+    --orbit-ao: 101px;
+    --orbit-squash: 0.72;
+    --orbit-un-squash: 1.3889;
+    --orbit-card-w: 64px;
+    --orbit-card-h: 40px;
+    --orbit-product-w: 51px;
+    height: 212px;
+  }
+
+  .why-orbit-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 3px 4px;
+  }
+
+  .why-orbit-card-icon {
+    display: none;
+  }
+
+  .why-orbit-card-num {
+    font-size: 8px;
+    line-height: 1;
+  }
+
+  .why-orbit-card-title {
+    font-size: 8px;
+    line-height: 1.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-orbit-card {
+    animation: none;
+    transform: rotate(var(--angle)) translateX(var(--orbit-r)) rotate(calc(var(--angle) * -1)) scaleY(var(--orbit-un-squash)) translate(-50%, -50%);
+  }
+
+  .why-choose-product {
+    animation: none;
+  }
+}
