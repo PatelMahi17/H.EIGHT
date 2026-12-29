@@ -130,22 +130,14 @@ function Contact() {
                 className="contact-social-link contact-social-instagram"
                 aria-label="Instagram"
               >
-                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="instaGradient" x1="0" y1="1" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#FEDA75" />
-                      <stop offset="25%" stopColor="#FA7E1E" />
-                      <stop offset="50%" stopColor="#D62976" />
-                      <stop offset="75%" stopColor="#962FBF" />
-                      <stop offset="100%" stopColor="#4F5BD5" />
-                    </linearGradient>
-                  </defs>
-                  <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#instaGradient)" />
-                  <rect x="6" y="6" width="12" height="12" rx="4" fill="none" stroke="#fff" strokeWidth="2" />
-                  <circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" strokeWidth="2" />
-                  <circle cx="17" cy="7" r="1.2" fill="#fff" />
-                </svg>
-                <span className="contact-social-text"> Follow product updates on Instagram  </span>
+                <span className="contact-social-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                    <rect x="3" y="3" width="18" height="18" rx="5" stroke="#fff" strokeWidth="1.8" />
+                    <circle cx="12" cy="12" r="4.1" stroke="#fff" strokeWidth="1.8" />
+                    <circle cx="17.35" cy="6.65" r="1.15" fill="#fff" />
+                  </svg>
+                </span>
+                <span className="contact-social-text">Follow product updates on Instagram</span>
               </a>
 
               <a
@@ -155,11 +147,13 @@ function Contact() {
                 className="contact-social-link contact-social-youtube"
                 aria-label="YouTube"
               >
-                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-                  <rect x="2" y="5" width="20" height="14" rx="5" fill="#FF0000" />
-                  <path d="M10 9l6 3-6 3z" fill="#fff" />
-                </svg>
-                <span className="contact-social-text"> Watch demos and care tips on YouTube </span>
+                <span className="contact-social-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="#FFFFFF">
+                    <path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.8 1.8c1.5.5 8.8.5 8.8.5s7.3 0 8.8-.5a2.5 2.5 0 0 0 1.8-1.8c.4-1.5.4-4.7.4-4.7Z" />
+                    <path d="M9.75 15.02 15.5 12l-5.75-3.02v6.04Z" fill="#FF0000" />
+                  </svg>
+                </span>
+                <span className="contact-social-text">Watch demos and care tips on YouTube</span>
               </a>
             </div>
           </div>

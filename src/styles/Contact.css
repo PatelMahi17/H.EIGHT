@@ -271,14 +271,31 @@
 }
 
 .contact-socials a:hover {
-  opacity: 0.85;
+  opacity: 0.9;
   transform: translateY(-2px);
+}
+
+.contact-social-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-social-instagram .contact-social-icon {
+  background: radial-gradient(circle at 30% 110%, #FEDA75 0%, #FA7E1E 25%, #D62976 50%, #962FBF 75%, #4F5BD5 100%);
+}
+
+.contact-social-youtube .contact-social-icon {
+   background: #c90000;
+  border-color: #d50101;
 }
 
 .contact-social-link svg {
   display: block;
-  width: 30px;
-  height: 30px;
 }
 
 /* ==========================================
@@ -803,9 +820,9 @@
     gap: 16px;
   }
 
-  .contact-social-link svg {
-    width: 26px;
-    height: 26px;
+  .contact-social-icon {
+    width: 38px;
+    height: 38px;
   }
 
 

@@ -112,6 +112,130 @@
   transform: translateX(2px);
 }
 
+.footer-heading-follow {
+  margin-top: 28px;
+}
+
+.footer-links a.footer-whatsapp-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 18px 10px 12px;
+  border-radius: 999px;
+  background: #25D366;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid #25D366;
+  transition: transform 0.25s ease, filter 0.25s ease;
+  white-space: nowrap;
+}
+
+.footer-whatsapp-pill-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #25D366;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.footer-links a.footer-whatsapp-pill:hover {
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.footer-social-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 0;
+  flex-wrap: wrap;
+}
+
+.footer-social-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 56px;
+  max-width: 72px;
+}
+
+.footer-social-label {
+  font-size: 10px;
+  line-height: 1.25;
+  color: #B8C8BC;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.footer-social-label-instagram {
+  color: #E1306C;
+}
+
+.footer-social-label-youtube {
+  color: #FF4D4D;
+}
+
+.footer-links a.footer-social-link {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #F1F5F2;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  flex-shrink: 0;
+}
+
+.footer-links a.footer-social-link:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+}
+
+.footer-social-link svg {
+  display: block;
+}
+
+.footer-links a.footer-social-whatsapp {
+  background: #25D366;
+  border-color: #25D366;
+  color: #FFFFFF;
+  border-radius: 50%;
+}
+
+.footer-links a.footer-social-whatsapp:hover {
+  box-shadow: none;
+}
+
+.footer-links a.footer-social-instagram {
+  background: radial-gradient(circle at 30% 110%, #FEDA75 0%, #FA7E1E 25%, #D62976 50%, #962FBF 75%, #4F5BD5 100%);
+  border-color: transparent;
+}
+
+.footer-links a.footer-social-instagram:hover {
+  box-shadow: none;
+}
+
+.footer-links a.footer-social-youtube {
+  background: #c90000;
+  border-color: #d50101;
+}
+
+.footer-links a.footer-social-youtube:hover {
+  box-shadow: none;
+}
+
 .footer-links a.footer-product-link {
   display: inline-flex;
   align-items: center;
@@ -325,6 +449,20 @@
 
   .footer-links a.footer-product-link {
     font-size: 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .footer-social-row {
+    gap: 10px;
+  }
+
+  .footer-social-item {
+    min-width: 48px;
+  }
+
+  .footer-social-label {
+    font-size: 9px;
   }
 }
 
