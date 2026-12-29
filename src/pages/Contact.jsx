@@ -121,39 +121,59 @@ function Contact() {
           </div>    
 
           <div className="contact-social-channels" id="social-channels">
-            <h3>Find us</h3>
-            <div className="contact-socials">
+            <h3 className="contact-follow-title">FOLLOW US</h3>
+            <div className="contact-follow-cards">
               <a
                 href="https://www.instagram.com/h.eight.india?fqnt=OXBoNWQ0eHgycmZr"
                 target="_blank"
                 rel="noreferrer"
-                className="contact-social-link contact-social-instagram"
-                aria-label="Instagram"
+                className="contact-follow-card contact-follow-card-instagram"
+                aria-label="Follow H. eight on Instagram"
               >
-                <span className="contact-social-icon" aria-hidden="true">
+                <span className="contact-follow-card-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
                     <rect x="3" y="3" width="18" height="18" rx="5" stroke="#fff" strokeWidth="1.8" />
                     <circle cx="12" cy="12" r="4.1" stroke="#fff" strokeWidth="1.8" />
                     <circle cx="17.35" cy="6.65" r="1.15" fill="#fff" />
                   </svg>
                 </span>
-                <span className="contact-social-text">Follow product updates on Instagram</span>
+                <span className="contact-follow-card-body">
+                  <span className="contact-follow-card-eyebrow">FOLLOW US ON</span>
+                  <span className="contact-follow-card-name">INSTAGRAM</span>
+                  <span className="contact-follow-card-handle">@h.eight.india</span>
+                </span>
+                <span className="contact-follow-card-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </span>
               </a>
 
               <a
                 href="https://www.youtube.com/@h8hubbautocarebrand"
                 target="_blank"
                 rel="noreferrer"
-                className="contact-social-link contact-social-youtube"
-                aria-label="YouTube"
+                className="contact-follow-card contact-follow-card-youtube"
+                aria-label="Follow H. eight on YouTube"
               >
-                <span className="contact-social-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="#FFFFFF">
+                <span className="contact-follow-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="#FFFFFF">
                     <path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.8 1.8c1.5.5 8.8.5 8.8.5s7.3 0 8.8-.5a2.5 2.5 0 0 0 1.8-1.8c.4-1.5.4-4.7.4-4.7Z" />
                     <path d="M9.75 15.02 15.5 12l-5.75-3.02v6.04Z" fill="#FF0000" />
                   </svg>
                 </span>
-                <span className="contact-social-text">Watch demos and care tips on YouTube</span>
+                <span className="contact-follow-card-body">
+                  <span className="contact-follow-card-eyebrow">FOLLOW US ON</span>
+                  <span className="contact-follow-card-name">YOUTUBE</span>
+                  <span className="contact-follow-card-handle">@h8hubbeautycarebrand</span>
+                </span>
+                <span className="contact-follow-card-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </span>
               </a>
             </div>
           </div>

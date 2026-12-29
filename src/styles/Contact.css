@@ -226,75 +226,161 @@
 .contact-social-channels {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
+  align-items: stretch;
+  gap: 14px;
   padding: 8px 0 0;
 }
 
-.contact-social-channels h3 {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink);
+.contact-follow-title {
   margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #F5F7F2;
 }
 
-.contact-socials {
+/* Stacked one below the other at all screen sizes */
+.contact-follow-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 260px;
+}
+
+.contact-follow-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 76px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: transparent;
+  border: 2px solid;
+  color: #FFFFFF;
+  text-decoration: none;
+  text-align: left;
+  box-sizing: border-box;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.contact-follow-card-instagram {
+  border-color: #E1306C;
+}
+
+.contact-follow-card-youtube {
+  border-color: #FF0000;
+}
+
+.contact-follow-card-instagram:hover {
+  transform: translateY(-3px);
+  border-color: #FA7E1E;
+  box-shadow: 0 12px 28px rgba(225, 48, 108, 0.2);
+}
+
+.contact-follow-card-youtube:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(255, 0, 0, 0.2);
+}
+
+.contact-follow-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+}
+
+.contact-follow-card-instagram .contact-follow-card-icon {
+  background: radial-gradient(circle at 30% 110%, #FEDA75 0%, #FA7E1E 25%, #D62976 50%, #962FBF 75%, #4F5BD5 100%);
+}
+
+.contact-follow-card-youtube .contact-follow-card-icon {
+  background: #FF0000;
+}
+
+.contact-follow-card-icon svg {
+  display: block;
+}
+
+.contact-follow-card-body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
-  margin-top: 0;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
 }
 
-.contact-socials a {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 0;
-  padding: 0;
-  margin: 0;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  text-decoration: none;
-  cursor: pointer;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+.contact-follow-card-eyebrow {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
 }
 
-.contact-social-text {
-  color: var(--ink-muted);
-  font-size: 13px;
-  line-height: 1.5;
+.contact-follow-card-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-top: 2px;
 }
 
-.contact-socials a:hover {
-  opacity: 0.9;
-  transform: translateY(-2px);
+.contact-follow-card-handle {
+  font-size: 10.5px;
+  line-height: 1.4;
+  margin-top: 2px;
+  word-break: break-word;
 }
 
-.contact-social-icon {
-  width: 42px;
-  height: 42px;
+.contact-follow-card-instagram .contact-follow-card-name {
+  color: #E1306C;
+}
+
+.contact-follow-card-instagram .contact-follow-card-eyebrow,
+.contact-follow-card-instagram .contact-follow-card-handle {
+  color: #F06E9C;
+}
+
+.contact-follow-card-youtube .contact-follow-card-name {
+  color: #FF0000;
+}
+
+.contact-follow-card-youtube .contact-follow-card-eyebrow,
+.contact-follow-card-youtube .contact-follow-card-handle {
+  color: #FF6666;
+}
+
+.contact-follow-card-arrow {
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: transparent;
+  margin-left: 4px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
-.contact-social-instagram .contact-social-icon {
-  background: radial-gradient(circle at 30% 110%, #FEDA75 0%, #FA7E1E 25%, #D62976 50%, #962FBF 75%, #4F5BD5 100%);
+.contact-follow-card-arrow svg {
+  width: 15px;
+  height: 15px;
 }
 
-.contact-social-youtube .contact-social-icon {
-  background: #FF0000;
-}
-
-.contact-social-link svg {
-  display: block;
+.contact-follow-card:hover .contact-follow-card-arrow {
+  transform: translate(2px, -2px);
+  border-color: rgba(255, 255, 255, 0.8);
 }
 
 /* ==========================================
@@ -815,13 +901,12 @@
     gap: 12px;
   }
 
-  .contact-socials {
-    gap: 16px;
+  .contact-follow-cards {
+    gap: 12px;
   }
 
-  .contact-social-icon {
-    width: 38px;
-    height: 38px;
+  .contact-follow-card {
+    padding: 11px 12px;
   }
 
 
@@ -943,8 +1028,8 @@
     padding: 16px;
   }
 
-  .contact-socials {
-    gap: 13px;
+  .contact-follow-cards {
+    gap: 12px;
   }
 
   .contact-section .contact-buttons {
