@@ -84,17 +84,17 @@
    SOLAR SYSTEM STAGE (2 HORIZONTAL RINGS)
    ========================================== */
 .why-solar-stage {
-  --orbit-ai: 248px;
-  --orbit-ao: 348px;
+  --orbit-ai: 258px;
+  --orbit-ao: 354px;
   --orbit-squash: 0.5;
   --orbit-un-squash: 2;
   --orbit-card-w: 172px;
   --orbit-card-h: 60px;
-  --orbit-product-w: 166px;
+  --orbit-product-w: 192px;
   --orbit-duration: 56s;
   position: relative;
   width: 100%;
-  height: 480px;
+  height: 500px;
   margin: 0 auto;
 }
 
@@ -331,12 +331,12 @@
    ========================================== */
 @media (max-width: 1220px) {
   .why-solar-stage {
-    --orbit-ai: 214px;
-    --orbit-ao: 292px;
+    --orbit-ai: 226px;
+    --orbit-ao: 300px;
     --orbit-card-w: 156px;
     --orbit-card-h: 56px;
-    --orbit-product-w: 140px;
-    height: 412px;
+    --orbit-product-w: 164px;
+    height: 430px;
   }
 
   .why-orbit-card {
@@ -367,12 +367,12 @@
 
 @media (max-width: 1050px) {
   .why-solar-stage {
-    --orbit-ai: 180px;
-    --orbit-ao: 242px;
+    --orbit-ai: 190px;
+    --orbit-ao: 250px;
     --orbit-card-w: 134px;
     --orbit-card-h: 50px;
-    --orbit-product-w: 114px;
-    height: 348px;
+    --orbit-product-w: 132px;
+    height: 364px;
   }
 
   .why-orbit-card {
@@ -408,12 +408,12 @@
   }
 
   .why-solar-stage {
-    --orbit-ai: 148px;
-    --orbit-ao: 198px;
+    --orbit-ai: 156px;
+    --orbit-ao: 206px;
     --orbit-card-w: 116px;
     --orbit-card-h: 45px;
-    --orbit-product-w: 88px;
-    height: 292px;
+    --orbit-product-w: 102px;
+    height: 306px;
   }
 
   .why-orbit-card {
@@ -459,14 +459,14 @@
   }
 
   .why-solar-stage {
-    --orbit-ai: 103px;
-    --orbit-ao: 122px;
+    --orbit-ai: 106px;
+    --orbit-ao: 124px;
     --orbit-squash: 0.68;
     --orbit-un-squash: 1.4706;
     --orbit-card-w: 80px;
     --orbit-card-h: 48px;
-    --orbit-product-w: 64px;
-    height: 240px;
+    --orbit-product-w: 98px;
+    height: 248px;
   }
 
   .why-orbit-card {
@@ -527,12 +527,12 @@
   }
 
   .why-solar-stage {
-    --orbit-ai: 96px;
-    --orbit-ao: 114px;
+    --orbit-ai: 98px;
+    --orbit-ao: 116px;
     --orbit-card-w: 76px;
     --orbit-card-h: 44px;
-    --orbit-product-w: 58px;
-    height: 226px;
+    --orbit-product-w: 90px;
+    height: 232px;
   }
 
   .why-orbit-card {
@@ -547,14 +547,14 @@
 
 @media (max-width: 360px) {
   .why-solar-stage {
-    --orbit-ai: 83px;
-    --orbit-ao: 101px;
+    --orbit-ai: 85px;
+    --orbit-ao: 102px;
     --orbit-squash: 0.72;
     --orbit-un-squash: 1.3889;
     --orbit-card-w: 64px;
     --orbit-card-h: 40px;
-    --orbit-product-w: 51px;
-    height: 212px;
+    --orbit-product-w: 82px;
+    height: 218px;
   }
 
   .why-orbit-card {
