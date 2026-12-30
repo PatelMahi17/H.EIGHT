@@ -537,6 +537,11 @@
   .footer-links a.footer-product-link {
     font-size: 8px;
   }
+
+  .footer-follow-card {
+    padding: 7px 10px;
+    min-height: 56px;
+  }
 }
 
 /* Mobile & small tablets: stacked 3-line centered bottom bar */
@@ -590,37 +595,41 @@
 /* FOLLOW US RESPONSIVE */
 @media (max-width: 768px) {
   .footer-follow {
-    padding: 28px 0 30px;
+    padding: 22px 0 24px;
   }
 
   .footer-follow-title {
-    margin-bottom: 18px;
+    margin-bottom: 12px;
   }
 
   .footer-follow-cards {
-    gap: 12px;
+    gap: 10px;
     max-width: 460px;
   }
 
   .footer-follow-card {
-    padding: 11px 12px;
-    min-height: 72px;
+    padding: 9px 12px;
+    min-height: 60px;
     gap: 10px;
   }
 
   .footer-follow-card-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 7px;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
   }
 
   .footer-follow-card-icon svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
+  }
+
+  .footer-follow-card-eyebrow {
+    font-size: 9px;
   }
 
   .footer-follow-card-name {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .footer-follow-card-handle {
@@ -628,41 +637,73 @@
   }
 
   .footer-follow-card-arrow {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
     margin-left: 0;
+  }
+
+  .footer-follow-card-arrow svg {
+    width: 13px;
+    height: 13px;
   }
 }
 
 @media (max-width: 640px) {
+  .footer-follow {
+    padding: 22px 0 24px;
+  }
+
+  .footer-follow-title {
+    margin-bottom: 12px;
+  }
+
   .footer-follow-cards {
     grid-template-columns: 1fr;
+    gap: 10px;
     max-width: 300px;
   }
 
   .footer-follow-card {
-    padding: 12px 16px;
-    min-height: 80px;
-    gap: 12px;
+    padding: 8px 12px;
+    min-height: 60px;
+    gap: 10px;
+    border-radius: 10px;
   }
 
   .footer-follow-card-icon {
-    width: 40px;
-    height: 40px;
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+  }
+
+  .footer-follow-card-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .footer-follow-card-eyebrow {
+    font-size: 9px;
   }
 
   .footer-follow-card-name {
-    font-size: 22px;
+    font-size: 18px;
+    margin-top: 0;
   }
 
   .footer-follow-card-handle {
-    font-size: 10.5px;
+    font-size: 9.5px;
+    margin-top: 0;
   }
 
   .footer-follow-card-arrow {
-    width: 28px;
-    height: 28px;
-    margin-left: 4px;
+    width: 24px;
+    height: 24px;
+    margin-left: 0;
+  }
+
+  .footer-follow-card-arrow svg {
+    width: 13px;
+    height: 13px;
   }
 }
 
