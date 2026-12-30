@@ -170,7 +170,7 @@ export function PrivacyPolicyPage() {
       <section id="privacy-handled" className="legal-section">
         <h2 className="legal-section-title">How Information Is Handled</h2>
         <p>
-          Your information is used strictly to package and dispatch authentic H. eight products, verify pincode coverage, and provide tracking numbers. We never sell or distribute your details to telemarketers.
+          Your information is used strictly to package and dispatch authentic H. eight products, verify pincode coverage and provide tracking numbers. We never sell or distribute your details to telemarketers.
         </p>
       </section>
 
@@ -230,7 +230,7 @@ export function TermsPage() {
           <div className="legal-safety-card">
             <span className="legal-safety-icon"><FlameIcon /></span>
             <h3>Storage &amp; Flammability</h3>
-            <p>Canisters contain flammable propellants. Store below 50°C and keep away from hot exhausts, sparks, and open flames.</p>
+            <p>Canisters contain flammable propellants. Store below 50°C and keep away from hot exhausts, sparks and open flames.</p>
           </div>
         </div>
       </section>
